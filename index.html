@@ -209,8 +209,9 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
 .modal-body .phone-row{display:flex;gap:8px}
 .modal-body .phone-row select{width:100px;flex-shrink:0}
 .modal-body .phone-row input{flex:1}
-.modal-body .check-row{display:flex;align-items:flex-start;gap:6px;font-size:11px;color:var(--text-muted);margin-top:6px}
+.modal-body .check-row{display:flex;align-items:flex-start;gap:6px;font-size:11px;color:var(--text-muted);margin-top:6px;max-width:100%}
 .modal-body .check-row input{margin-top:2px;flex-shrink:0}
+.modal-body .check-row label{flex:1;min-width:0}
 .modal-body .btn-dl{display:block;width:100%;margin-top:14px;background:var(--gold);color:#fff;padding:12px;border:none;border-radius:4px;font-size:15px;font-weight:600;cursor:pointer;text-align:center}
 .modal-body .btn-dl:hover{background:var(--gold-dark)}
 .modal-footer{background:var(--gold-dark);padding:10px;text-align:center}
@@ -222,12 +223,36 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
 .btn-gold:hover{background:var(--gold-dark)}
 .btn-outline{background:transparent;color:var(--gold);border:1.5px solid var(--gold)}
 
-/* Mobile nav */
-.mob-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;box-shadow:0 -2px 8px rgba(0,0,0,.1);z-index:100;padding:6px 0;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
-.mob-nav-inner{display:flex;justify-content:space-around;max-width:500px;margin:0 auto}
-.mob-nav a{display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;color:var(--text-muted);font-size:9px;font-weight:500;padding:3px 6px}
-.mob-nav a i{font-size:14px}
-.mob-nav a:hover,.mob-nav a.active{color:var(--gold)}
+/* Mobile nav — 3-button bar matching original */
+.mob-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--gold-dark);z-index:100;padding-bottom:env(safe-area-inset-bottom)}
+.mob-nav-inner{display:flex}
+.mob-nav a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:#fff;font-size:13px;font-weight:600;padding:12px 8px;border-right:1px solid rgba(255,255,255,.2)}
+.mob-nav a:last-child{border-right:none}
+.mob-nav a i{font-size:15px}
+
+/* Floating Download Brochure tab — left side */
+.float-brochure{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;align-items:center;background:#fff;border-radius:0 6px 6px 0;box-shadow:2px 2px 8px rgba(0,0,0,.15);padding:8px 6px;gap:4px;text-decoration:none;cursor:pointer}
+.float-brochure .pdf-icon{width:32px;height:32px;background:#e74c3c;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px}
+.float-brochure .vtext{writing-mode:vertical-rl;text-orientation:mixed;font-size:11px;font-weight:600;color:var(--gold-dark);letter-spacing:.5px}
+
+/* Chat widget — bottom right */
+.chat-widget{position:fixed;bottom:80px;right:16px;z-index:95;cursor:pointer}
+.chat-avatar{width:56px;height:56px;border-radius:50%;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.2);border:2px solid #fff;position:relative}
+.chat-avatar img{width:100%;height:100%;object-fit:cover}
+.chat-online{position:absolute;bottom:2px;right:2px;width:12px;height:12px;background:#2ecc71;border-radius:50%;border:2px solid #fff}
+
+/* Chat bubble popup */
+.chat-bubble{position:fixed;bottom:146px;right:16px;z-index:95;background:#fff;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.15);padding:14px 16px;max-width:260px;display:none;animation:chatIn .3s ease}
+.chat-bubble.show{display:block}
+.chat-bubble::after{content:'';position:absolute;bottom:-8px;right:24px;width:16px;height:16px;background:#fff;transform:rotate(45deg);box-shadow:2px 2px 4px rgba(0,0,0,.05)}
+.chat-bubble .cb-name{font-weight:700;font-size:13px;color:#333;margin-bottom:4px}
+.chat-bubble .cb-text{font-size:12px;color:#555;line-height:1.5;margin-bottom:10px}
+.chat-bubble .cb-actions{display:flex;gap:6px}
+.chat-bubble .cb-btn{flex:1;padding:7px 10px;border-radius:4px;font-size:11px;font-weight:600;text-align:center;cursor:pointer;border:none;text-decoration:none;display:block}
+.chat-bubble .cb-btn.prices{background:var(--gold);color:#fff}
+.chat-bubble .cb-btn.broch{background:#fff;color:var(--gold);border:1.5px solid var(--gold)}
+.chat-bubble .cb-close{position:absolute;top:6px;right:10px;font-size:16px;cursor:pointer;color:#999;background:none;border:none;line-height:1}
+@keyframes chatIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 
 /* Responsive */
 @media(max-width:1024px){
@@ -241,8 +266,19 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
   .amenities-grid{grid-template-columns:repeat(2,1fr)}
   .nav-links{display:none}
   .nav-right .pdf,.nav-right .phone{display:none}
-  .mob-nav{display:block}
+  .mob-nav{display:flex}
   .site-footer{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+  .pricing-table{display:none}
+  .pricing-cards{display:flex!important;flex-direction:column;gap:12px}
+  .pricing-card{background:#fff;border-radius:6px;padding:18px 16px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.08);border:1px solid #eee}
+  .pricing-card .pc-type{font-size:18px;font-weight:700;color:var(--navy);margin-bottom:4px}
+  .pricing-card .pc-area{font-size:13px;color:var(--text-muted);margin-bottom:6px}
+  .pricing-card .pc-price{font-size:16px;font-weight:700;color:var(--gold-dark);margin-bottom:10px}
+  .pricing-card .pc-btn{display:inline-block;background:var(--gold);color:#fff;padding:8px 20px;border-radius:4px;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer}
+  .chat-widget{bottom:60px}
+  .chat-bubble{bottom:126px}
+  .gallery-header{flex-direction:column;align-items:flex-start;gap:10px}
+  .gallery-header .btn{align-self:center}
   .modal{flex-direction:column}
   .modal-left{width:100%;flex-direction:row;padding:12px 16px;flex-wrap:wrap;justify-content:center}
 }
@@ -343,6 +379,13 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
         <tr><td class="type">5 BHK Duplex Sky Villa</td><td>3397 SqFt</td><td class="price">&#8377; 7.68 Cr Onwards</td><td><span class="action-link">Price Breakup</span></td></tr>
       </tbody>
     </table>
+  </div>
+  <div class="pricing-cards" style="display:none">
+    <div class="pricing-card"><div class="pc-type">3 BHK</div><div class="pc-area">1583 - 1600 SqFt</div><div class="pc-price">&#8377; 3.09 - 3.12 Cr Onwards</div><span class="pc-btn">Price Breakup</span></div>
+    <div class="pricing-card"><div class="pc-type">3.5 BHK</div><div class="pc-area">1739 SqFt</div><div class="pc-price">&#8377; 3.39 Cr Onwards</div><span class="pc-btn">Price Breakup</span></div>
+    <div class="pricing-card"><div class="pc-type">4.5 BHK</div><div class="pc-area">1996 - 2005 SqFt</div><div class="pc-price">&#8377; 3.89 - 3.91 Cr Onwards</div><span class="pc-btn">Price Breakup</span></div>
+    <div class="pricing-card"><div class="pc-type">4 BHK Duplex Sky Villa</div><div class="pc-area">2616 SqFt</div><div class="pc-price">&#8377; 5.91 Cr Onwards</div><span class="pc-btn">Price Breakup</span></div>
+    <div class="pricing-card"><div class="pc-type">5 BHK Duplex Sky Villa</div><div class="pc-area">3397 SqFt</div><div class="pc-price">&#8377; 7.68 Cr Onwards</div><span class="pc-btn">Price Breakup</span></div>
   </div>
   <div class="pricing-cta">
     <a href="#enquire" class="dl-cost"><i class="fas fa-download"></i> Download Costing Details</a>
@@ -512,15 +555,35 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
   </div>
 </footer>
 
+<!-- FLOATING BROCHURE TAB — left side -->
+<a class="float-brochure" href="#enquire">
+  <span class="pdf-icon"><i class="fas fa-file-pdf"></i></span>
+  <span class="vtext">Download Brochure</span>
+</a>
+
+<!-- CHAT WIDGET — bottom right -->
+<div class="chat-widget" id="chatWidget" onclick="document.getElementById('chatBubble').classList.toggle('show')">
+  <div class="chat-avatar">
+    <img src="images/sf_img_2.gif" alt="Chat">
+    <span class="chat-online"></span>
+  </div>
+</div>
+<div class="chat-bubble" id="chatBubble">
+  <button class="cb-close" onclick="event.stopPropagation();this.parentElement.classList.remove('show')">&times;</button>
+  <div class="cb-name">Pooja Agarwal</div>
+  <div class="cb-text">Still comparing? I can send the price sheet in under a minute.</div>
+  <div class="cb-actions">
+    <a href="#enquire" class="cb-btn prices">Get prices</a>
+    <a href="#enquire" class="cb-btn broch">Get brochure</a>
+  </div>
+</div>
+
 <!-- MOBILE BOTTOM NAV -->
 <nav class="mob-nav">
   <div class="mob-nav-inner">
-    <a href="#home"><i class="fas fa-home"></i> Home</a>
-    <a href="#pricing"><i class="fas fa-tag"></i> Price</a>
-    <a href="#masterplan"><i class="fas fa-th-large"></i> Plans</a>
-    <a href="#amenities"><i class="fas fa-dumbbell"></i> Amenities</a>
-    <a href="#gallery"><i class="fas fa-images"></i> Gallery</a>
-    <a href="#location"><i class="fas fa-map-marker-alt"></i> Location</a>
+    <a href="tel:+912246181375"><i class="fas fa-phone-alt"></i> Call</a>
+    <a href="#floorplan"><i class="fas fa-download"></i> Floor Plan</a>
+    <a href="#enquire"><i class="fas fa-play"></i> Brochure</a>
   </div>
 </nav>
 
@@ -582,6 +645,27 @@ const obs=new IntersectionObserver(entries=>{
   entries.forEach(e=>{if(e.isIntersecting){const id=e.target.id;navLinks.forEach(l=>{l.classList.toggle('active',l.getAttribute('href')==='#'+id)})}});
 },{threshold:.3});
 sections.forEach(s=>obs.observe(s));
+
+// Show chat bubble after scrolling past 30% of page
+let chatShown=false;
+window.addEventListener('scroll',()=>{
+  if(!chatShown&&window.scrollY>document.body.scrollHeight*.3){
+    chatShown=true;
+    document.getElementById('chatBubble').classList.add('show');
+  }
+});
+
+// Show brochure modal after 5 seconds on page, and again if user scrolls 60% without filling form
+let modalShownCount=0;
+setTimeout(()=>{
+  if(modalShownCount<1){modalShownCount++;document.getElementById('brochureModal').classList.remove('hidden');}
+},5000);
+window.addEventListener('scroll',()=>{
+  if(modalShownCount<2&&window.scrollY>document.body.scrollHeight*.6){
+    modalShownCount++;
+    document.getElementById('brochureModal').classList.remove('hidden');
+  }
+});
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
