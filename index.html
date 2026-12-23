@@ -113,7 +113,7 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
 /* Plan */
 .plan-img-wrap{border-radius:4px;overflow:hidden;text-align:center;background:var(--bg-off);cursor:pointer;position:relative}
 .plan-img-wrap img{max-width:100%;height:auto;display:block;margin:0 auto}
-.plan-img-wrap:hover{opacity:.9}
+.plan-img-wrap:hover img{filter:brightness(.85)}
 .plan-actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
 
 /* Floor plan cards — side by side */
@@ -272,6 +272,50 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
 .chat-bubble .cb-btn.broch{background:#fff;color:var(--gold);border:1.5px solid var(--gold)}
 .chat-bubble .cb-close{position:absolute;top:6px;right:10px;font-size:16px;cursor:pointer;color:#999;background:none;border:none;line-height:1}
 @keyframes chatIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* === ANIMATIONS === */
+/* Shimmer sweep on gold buttons */
+@keyframes shimmer{0%{left:-100%}100%{left:100%}}
+.btn-gold,.dl-btn,.btn-submit,.dl-cost,.pricing-cta .dl-cost,.overview-dl .btn,.plan-actions .btn,.nav-btn.pdf{position:relative;overflow:hidden}
+.btn-gold::after,.dl-btn::after,.btn-submit::after,.dl-cost::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:shimmer 2.5s ease-in-out infinite}
+/* Get It Now sidebar button — wobble + glimmer */
+@keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
+.sidebar-form .btn-submit{animation:wobble 2s ease-in-out infinite}
+.sidebar-form .btn-submit::after{animation:shimmer 2s ease-in-out infinite}
+/* Download icon bounce in nav */
+@keyframes iconBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.nav-brochure i,.nav-btn.pdf i{animation:iconBounce 1.5s ease-in-out infinite}
+/* Instant Call Back phone ring */
+@keyframes ring{0%{transform:rotate(0)}10%{transform:rotate(15deg)}20%{transform:rotate(-13deg)}30%{transform:rotate(10deg)}40%{transform:rotate(-8deg)}50%{transform:rotate(0)}100%{transform:rotate(0)}}
+.nav-btn.callback i{display:inline-block;animation:ring 2s ease-in-out infinite}
+/* Hero carousel crossfade */
+@keyframes heroFade{0%,40%{opacity:1}50%,90%{opacity:0}100%{opacity:1}}
+.hero-bg{animation:heroFade 8s ease-in-out infinite}
+.hero-bg-2{position:absolute;inset:0;background:url('images/hero_1.webp') center/cover no-repeat;z-index:0}
+.hero-bg{z-index:1}
+/* Hero carousel dots */
+.hero-dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:2}
+.hero-dots span{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.5);cursor:pointer;transition:background .3s}
+.hero-dots span.active{background:#fff}
+/* Master plan hover overlay */
+.plan-img-wrap .plan-hover{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s}
+.plan-img-wrap:hover .plan-hover{opacity:1}
+.plan-hover span{color:#fff;font-size:16px;font-weight:600;letter-spacing:1px;text-transform:uppercase}
+/* Download Brochure floating button — PDF icon bounce */
+@keyframes pdfBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.chat-dl-brochure .dl-icon{animation:pdfBounce 1.8s ease-in-out infinite}
+/* Chat avatar pulse */
+@keyframes avatarPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.chat-avatar{animation:avatarPulse 3s ease-in-out infinite}
+/* Floor plan card hover lift */
+.fp-card{transition:transform .3s,box-shadow .3s}
+.fp-card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,.12)}
+/* Amenity card hover zoom */
+.amenity-card img{transition:transform .4s}
+.amenity-card:hover img{transform:scale(1.05)}
+/* Gallery thumb hover */
+.gallery-thumb img{transition:transform .3s}
+.gallery-thumb:hover img{transform:scale(1.08)}
 /* Chatbot panel */
 .chatbot-panel{position:fixed;bottom:80px;right:16px;width:340px;z-index:100;background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.2);display:none;flex-direction:column;overflow:hidden;animation:chatIn .3s ease}
 .chatbot-panel.show{display:flex}
@@ -387,7 +431,9 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
 
 <!-- HERO -->
 <section class="hero" id="home">
+  <div class="hero-bg-2"></div>
   <div class="hero-bg"></div>
+  <div class="hero-dots"><span class="active"></span><span></span></div>
   <div class="hero-inner">
     <div class="hero-card">
       <div class="booking-banner">Booking Open: Limited Time Only</div>
@@ -466,6 +512,7 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
   <h2 class="section-heading">Pristine The Lords Master Plan</h2>
   <div class="plan-img-wrap">
     <img src="images/sitefloorplan_0.webp" alt="Pristine The Lords Master Plan">
+    <div class="plan-hover"><span>View Master Plan</span></div>
   </div>
   <div class="plan-actions">
     <a href="javascript:void(0)" onclick="openModal('Send Me Plan Details','Send Now')" class="btn btn-gold" style="width:100%;justify-content:center;padding:12px"><i class="fas fa-download"></i> Download Masterplan</a>
@@ -862,6 +909,16 @@ document.querySelector('#masterplan .plan-img-wrap').addEventListener('click',fu
 // Amenity images
 const amenityImgs=Array.from(document.querySelectorAll('.amenity-card img')).map(i=>i.src);
 document.querySelectorAll('.amenity-card').forEach((c,i)=>c.addEventListener('click',()=>openLightbox(amenityImgs,i)));
+// Hero carousel dot sync
+(function(){
+  const dots=document.querySelectorAll('.hero-dots span');
+  let cur=0;
+  setInterval(()=>{
+    cur=1-cur;
+    dots.forEach((d,i)=>d.classList.toggle('active',i===cur));
+  },4000);
+})();
+
 // Keyboard nav
 document.addEventListener('keydown',e=>{
   if(!document.getElementById('lightbox').classList.contains('active'))return;
