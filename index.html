@@ -272,6 +272,27 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
 .chat-bubble .cb-btn.broch{background:#fff;color:var(--gold);border:1.5px solid var(--gold)}
 .chat-bubble .cb-close{position:absolute;top:6px;right:10px;font-size:16px;cursor:pointer;color:#999;background:none;border:none;line-height:1}
 @keyframes chatIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+/* Chatbot panel */
+.chatbot-panel{position:fixed;bottom:80px;right:16px;width:340px;z-index:100;background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.2);display:none;flex-direction:column;overflow:hidden;animation:chatIn .3s ease}
+.chatbot-panel.show{display:flex}
+.chatbot-header{background:linear-gradient(135deg,#e91e63,#c2185b);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.chatbot-header img{width:40px;height:40px;border-radius:50%;border:2px solid #fff}
+.chatbot-header .ch-name{font-weight:700;font-size:14px}
+.chatbot-header .ch-close{margin-left:auto;background:none;border:none;color:#fff;font-size:20px;cursor:pointer}
+.chatbot-body{padding:16px;max-height:400px;overflow-y:auto}
+.chatbot-msg{background:#f1f1f1;border-radius:12px 12px 12px 0;padding:10px 14px;font-size:13px;color:#333;margin-bottom:12px;line-height:1.5;max-width:85%}
+.chatbot-options{display:flex;flex-direction:column;gap:8px}
+.chatbot-opt{padding:10px 16px;border:1.5px solid #e0e0e0;border-radius:20px;font-size:13px;font-weight:500;text-align:center;cursor:pointer;background:#fff;color:#333;transition:all .2s}
+.chatbot-opt:hover{border-color:var(--gold);color:var(--gold);background:#fdf8ef}
+.chatbot-input{display:flex;align-items:center;border-top:1px solid #eee;padding:10px 12px;gap:8px}
+.chatbot-input input{flex:1;border:none;outline:none;font-size:13px;padding:6px 0}
+.chatbot-input button{width:36px;height:36px;border-radius:50%;background:#e91e63;border:none;color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+/* Download brochure expanded button */
+.chat-dl-brochure{position:fixed;bottom:20px;right:16px;z-index:100;display:none;align-items:center;gap:8px;background:#fff;border-radius:30px;box-shadow:0 4px 16px rgba(0,0,0,.2);padding:8px 16px 8px 10px;cursor:pointer;animation:chatIn .3s ease}
+.chat-dl-brochure.show{display:flex}
+.chat-dl-brochure .dl-icon{width:40px;height:40px;border-radius:50%;background:#e74c3c;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px}
+.chat-dl-brochure span{font-size:13px;font-weight:600;color:#333}
+.chat-dl-brochure .dl-x{margin-left:4px;width:24px;height:24px;border-radius:50%;background:#e74c3c;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700}
 
 /* Responsive */
 @media(max-width:1024px){
@@ -350,10 +371,10 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
       <li><a href="#gallery"><i class="fas fa-images"></i> Gallery</a></li>
       <li><a href="#location"><i class="fas fa-map-marker-alt"></i> Location</a></li>
       <li><a href="#sitevisit"><i class="fas fa-video"></i> Virtual Site Visit</a></li>
-      <li><a href="#enquire" class="nav-brochure"><i class="fas fa-download"></i> Download Brochure</a></li>
+      <li><a href="javascript:void(0)" onclick="openModal('Download Brochure','Download Now')" class="nav-brochure"><i class="fas fa-download"></i> Download Brochure</a></li>
     </ul>
     <div class="nav-right">
-      <a href="#enquire" class="nav-btn pdf"><i class="fas fa-file-pdf"></i> Download Price Sheet</a>
+      <a href="javascript:void(0)" onclick="openModal('Send Me Costing Details','Send Now')" class="nav-btn pdf"><i class="fas fa-file-pdf"></i> Download Price Sheet</a>
       <a href="tel:+912246181375" class="nav-btn phone"><i class="fas fa-phone-alt"></i> +91 22461 81375</a>
       <a href="tel:+912246181375" class="nav-btn callback"><i class="fas fa-phone"></i> Instant Call Back</a>
     </div>
@@ -390,7 +411,7 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
         </div>
         <p class="tagline">Luxurious <strong>3, 3.5, 4.5 BHK &amp; Villas</strong> Starts At</p>
         <div class="price"><span class="rupee">&#8377;</span> 3.09 Cr <span style="font-size:16px;font-weight:400;color:#666">Onwards</span></div>
-        <a href="#enquire" class="dl-btn"><i class="fas fa-download"></i> Download Brochure</a>
+        <a href="javascript:void(0)" onclick="openModal('Download Brochure','Download Now')" class="dl-btn"><i class="fas fa-download"></i> Download Brochure</a>
       </div>
     </div>
   </div>
@@ -404,7 +425,7 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
   </p>
   <span class="read-more" onclick="this.style.display='none'">Read more</span>
   <div class="overview-dl">
-    <a href="#enquire" class="btn btn-gold"><i class="fas fa-download"></i> Download Brochure</a>
+    <a href="javascript:void(0)" onclick="openModal('Download Brochure','Download Now')" class="btn btn-gold"><i class="fas fa-download"></i> Download Brochure</a>
   </div>
 </section>
 
@@ -428,7 +449,7 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
     </div>
     <div class="pricing-right">
       <img src="images/pricing_0.webp" alt="Costing Details">
-      <a href="#enquire" class="dl-cost"><i class="fas fa-download"></i> Download Costing Details</a>
+      <a href="javascript:void(0)" onclick="openModal('Send Me Costing Details','Send Now')" class="dl-cost"><i class="fas fa-download"></i> Download Costing Details</a>
     </div>
   </div>
   <div class="pricing-cards" style="display:none">
@@ -447,7 +468,7 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
     <img src="images/sitefloorplan_0.webp" alt="Pristine The Lords Master Plan">
   </div>
   <div class="plan-actions">
-    <a href="#enquire" class="btn btn-gold" style="width:100%;justify-content:center;padding:12px"><i class="fas fa-download"></i> Download Masterplan</a>
+    <a href="javascript:void(0)" onclick="openModal('Send Me Plan Details','Send Now')" class="btn btn-gold" style="width:100%;justify-content:center;padding:12px"><i class="fas fa-download"></i> Download Masterplan</a>
   </div>
 </section>
 
@@ -470,7 +491,7 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
 <section class="section" id="amenities">
   <div class="amenities-header">
     <h2 class="section-heading" style="margin-bottom:0">Amenities Of Pristine The Lords</h2>
-    <a href="#enquire" class="btn btn-gold"><i class="fas fa-download"></i> Download Amenities</a>
+    <a href="javascript:void(0)" onclick="openModal('Download Amenities','Send Now')" class="btn btn-gold"><i class="fas fa-download"></i> Download Amenities</a>
   </div>
   <div class="amenities-wrap">
     <button class="amenity-arrow amenity-prev" onclick="amenityNav(-1)">&#8249;</button>
@@ -496,7 +517,7 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
 <section class="section" id="gallery">
   <div class="gallery-header">
     <h2 class="section-heading" style="margin-bottom:0">Gallery Of Pristine The Lords</h2>
-    <a href="#enquire" class="btn btn-gold"><i class="fas fa-download"></i> Download Gallery</a>
+    <a href="javascript:void(0)" onclick="openModal('Download Gallery','Send Now')" class="btn btn-gold"><i class="fas fa-download"></i> Download Gallery</a>
   </div>
   <div class="gallery-grid">
     <div class="gallery-thumb"><img src="images/gallery_0.webp" alt="Pristine The Lords"></div>
@@ -510,7 +531,7 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
 <section class="section" id="location">
   <div class="location-header">
     <h2 class="section-heading" style="margin-bottom:0">Pristine The Lords Location Map And Connectivity</h2>
-    <a href="#enquire" class="btn btn-gold"><i class="fas fa-directions"></i> Get Directions</a>
+    <a href="javascript:void(0)" onclick="openModal('Get Directions','Send Now')" class="btn btn-gold"><i class="fas fa-directions"></i> Get Directions</a>
   </div>
   <div class="location-grid">
     <div class="map-wrap">
@@ -534,7 +555,7 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
 <section class="vt-section" id="sitevisit">
   <div class="vt-bg"><img src="images/sitevisit_0.webp" alt="Virtual Site Visit"></div>
   <div class="vt-overlay">
-    <div class="vt-play" onclick="document.getElementById('brochureModal').classList.remove('hidden')"><i class="fas fa-play"></i></div>
+    <div class="vt-play" onclick="openModal('Virtual Site Visit','Start Tour')"><i class="fas fa-play"></i></div>
     <div class="vt-title">Virtual Site Visit</div>
     <div class="vt-sub">Pristine The Lords</div>
   </div>
@@ -546,7 +567,7 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
     <img src="images/developer_0.svg" alt="Pristine Properties">
   </div>
   <h2 style="text-align:center;font-size:22px;font-weight:700;margin-bottom:16px">About Pristine Properties</h2>
-  <div class="dev-chat"><a href="#enquire"><i class="fas fa-comments"></i> Chat with us</a></div>
+  <div class="dev-chat"><a href="javascript:void(0)" onclick="toggleChatbot()"><i class="fas fa-comments"></i> Chat with us</a></div>
   <p class="dev-text">
     Pristine Developers is a prominent real estate firm based in Pune, India. The 30+ year experienced developer is known for delivering high-quality residential projects in the Pune region. The modern approach coupled with traditional beliefs and mottos, makes the developer's name stand out in the real estate sector. With focus to luxury segment with modern amenities, the developer aims to provide affordable options for all homebuyers.
   </p>
@@ -621,13 +642,13 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
 </footer>
 
 <!-- FLOATING BROCHURE TAB — left side -->
-<a class="float-brochure" href="#enquire">
+<a class="float-brochure" href="javascript:void(0)" onclick="openModal('Download Brochure','Download Now')"
   <span class="pdf-icon"><i class="fas fa-file-pdf"></i></span>
   <span class="vtext">Download Brochure</span>
 </a>
 
 <!-- CHAT WIDGET — bottom right -->
-<div class="chat-widget" id="chatWidget" onclick="document.getElementById('chatBubble').classList.toggle('show')">
+<div class="chat-widget" id="chatWidget" onclick="toggleChatbot()">
   <div class="chat-avatar">
     <img src="images/sf_img_2.gif" alt="Chat">
     <span class="chat-online"></span>
@@ -638,9 +659,40 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
   <div class="cb-name">Pooja Agarwal</div>
   <div class="cb-text">Still comparing? I can send the price sheet in under a minute.</div>
   <div class="cb-actions">
-    <a href="#enquire" class="cb-btn prices">Get prices</a>
-    <a href="#enquire" class="cb-btn broch">Get brochure</a>
+    <a href="javascript:void(0)" onclick="openModal('Send Me Costing Details','Send Now')" class="cb-btn prices">Get prices</a>
+    <a href="javascript:void(0)" onclick="openModal('Download Brochure','Download Now')" class="cb-btn broch">Get brochure</a>
   </div>
+</div>
+
+<!-- CHATBOT PANEL -->
+<div class="chatbot-panel" id="chatbotPanel">
+  <div class="chatbot-header">
+    <img src="images/sf_img_2.gif" alt="Pooja">
+    <div class="ch-name">Pooja Agarwal</div>
+    <button class="ch-close" onclick="toggleChatbot()">&times;</button>
+  </div>
+  <div class="chatbot-body">
+    <div class="chatbot-msg">Hi! I'm Pooja from Pristine The Lords. How can I help you with the project?</div>
+    <div class="chatbot-options">
+      <div class="chatbot-opt" onclick="openModal('Send Me Costing Details','Send Now');toggleChatbot()">Pricing &amp; Floor Plans 📊 📝</div>
+      <div class="chatbot-opt" onclick="openModal('Download Brochure','Download Now');toggleChatbot()">Download Brochure ⬇️</div>
+      <div class="chatbot-opt" onclick="openModal('Download Brochure','Download Now');toggleChatbot()">Get The Best Quote 💰</div>
+      <div class="chatbot-opt" onclick="openModal('Virtual Site Visit','Start Tour');toggleChatbot()">Site Visit Or Virtual Tour 🏠</div>
+      <div class="chatbot-opt" onclick="openModal('Send Me Costing Details','Send Now');toggleChatbot()">Pricing on Whatsapp ✅</div>
+      <div class="chatbot-opt" onclick="openModal('Download Brochure','Download Now');toggleChatbot()">Get A Call Back 📞</div>
+    </div>
+  </div>
+  <div class="chatbot-input">
+    <input type="text" placeholder="Write a reply..">
+    <button><i class="fas fa-arrow-up"></i></button>
+  </div>
+</div>
+
+<!-- DOWNLOAD BROCHURE FLOATING BUTTON -->
+<div class="chat-dl-brochure show" id="chatDlBrochure">
+  <div class="dl-icon" onclick="openModal('Download Brochure','Download Now')"><i class="fas fa-file-pdf"></i></div>
+  <span onclick="openModal('Download Brochure','Download Now')">Download Brochure</span>
+  <div class="dl-x" onclick="event.stopPropagation();document.getElementById('chatDlBrochure').classList.remove('show')">&times;</div>
 </div>
 
 <!-- MOBILE BOTTOM NAV -->
@@ -648,7 +700,7 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
   <div class="mob-nav-inner">
     <a href="tel:+912246181375"><i class="fas fa-phone-alt"></i> Call</a>
     <a href="#floorplan"><i class="fas fa-download"></i> Floor Plan</a>
-    <a href="#enquire"><i class="fas fa-play"></i> Brochure</a>
+    <a href="javascript:void(0)" onclick="openModal('Download Brochure','Download Now')"><i class="fas fa-play"></i> Brochure</a>
   </div>
 </nav>
 
@@ -698,6 +750,29 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
 </div>
 
 <script>
+// Open modal with custom title and button text
+function openModal(title,btnText){
+  const m=document.getElementById('brochureModal');
+  m.querySelector('.modal-header h3').textContent=title;
+  m.querySelector('.btn-dl').textContent=btnText;
+  m.classList.remove('hidden');
+}
+// Chatbot panel toggle
+function toggleChatbot(){
+  const p=document.getElementById('chatbotPanel');
+  const b=document.getElementById('chatBubble');
+  if(b)b.classList.remove('show');
+  p.classList.toggle('show');
+}
+// Price Breakup clicks
+document.querySelectorAll('.action-link').forEach(a=>{
+  a.addEventListener('click',()=>openModal('Send Me Costing Details','Send Now'));
+});
+// Floor plan card clicks open modal
+document.querySelectorAll('.fp-card').forEach(c=>{
+  c.addEventListener('click',()=>openModal('Send Me Plan Details','Send Now'));
+});
+
 // Amenities carousel
 let amenityPage=0;
 const AMENITY_PER_PAGE=6;
@@ -748,12 +823,12 @@ window.addEventListener('scroll',()=>{
 // Show brochure modal after 5 seconds on page, and again if user scrolls 60% without filling form
 let modalShownCount=0;
 setTimeout(()=>{
-  if(modalShownCount<1){modalShownCount++;document.getElementById('brochureModal').classList.remove('hidden');}
+  if(modalShownCount<1){modalShownCount++;openModal('Download Brochure','Download Now');}
 },5000);
 window.addEventListener('scroll',()=>{
   if(modalShownCount<2&&window.scrollY>document.body.scrollHeight*.6){
     modalShownCount++;
-    document.getElementById('brochureModal').classList.remove('hidden');
+    openModal('Download Brochure','Download Now');
   }
 });
 
@@ -783,9 +858,7 @@ document.querySelectorAll('.gallery-thumb').forEach((t,i)=>t.addEventListener('c
 document.querySelector('#masterplan .plan-img-wrap').addEventListener('click',function(){
   openLightbox([this.querySelector('img').src],0);
 });
-// Floor plan images
-const fpImgs=Array.from(document.querySelectorAll('.fp-card img')).map(i=>i.src);
-document.querySelectorAll('.fp-card').forEach((c,i)=>c.addEventListener('click',()=>openLightbox(fpImgs,i)));
+// Floor plan images — handled by openModal above
 // Amenity images
 const amenityImgs=Array.from(document.querySelectorAll('.amenity-card img')).map(i=>i.src);
 document.querySelectorAll('.amenity-card').forEach((c,i)=>c.addEventListener('click',()=>openLightbox(amenityImgs,i)));
