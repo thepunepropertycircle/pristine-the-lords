@@ -107,8 +107,9 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
 .pricing-cta .dl-cost{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#fff;padding:8px 16px;border-radius:4px;font-size:12px;font-weight:600;text-decoration:none;border:none;cursor:pointer}
 
 /* Plan */
-.plan-img-wrap{border-radius:4px;overflow:hidden;text-align:center;background:var(--bg-off)}
+.plan-img-wrap{border-radius:4px;overflow:hidden;text-align:center;background:var(--bg-off);cursor:pointer;position:relative}
 .plan-img-wrap img{max-width:100%;height:auto;display:block;margin:0 auto}
+.plan-img-wrap:hover{opacity:.9}
 .plan-actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
 
 /* Floor plan tabs */
@@ -152,7 +153,10 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
 .vt-bg img{width:100%;height:100%;object-fit:cover}
 .vt-overlay{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:40px}
 .vt-overlay .vt-title{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:#fff;letter-spacing:3px;text-transform:uppercase;margin-bottom:4px}
-.vt-overlay .vt-sub{font-size:14px;color:rgba(255,255,255,.7)}
+.vt-overlay .vt-sub{font-size:14px;color:rgba(255,255,255,.7);margin-bottom:20px}
+.vt-play{width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:2px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .2s,background .2s}
+.vt-play:hover{transform:scale(1.1);background:rgba(255,255,255,.35)}
+.vt-play i{font-size:28px;color:#fff;margin-left:4px}
 
 /* Developer */
 .dev-logo{text-align:center;margin-bottom:16px}
@@ -500,6 +504,7 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
   <div class="vt-overlay">
     <div class="vt-title">Virtual Site Visit</div>
     <div class="vt-sub">Pristine The Lords</div>
+    <div class="vt-play" onclick="document.getElementById('brochureModal').classList.remove('hidden')"><i class="fas fa-play"></i></div>
   </div>
 </section>
 
@@ -699,16 +704,14 @@ window.addEventListener('scroll',()=>{
   }
 });
 
-// Lightbox for gallery images
-const galleryImgs=Array.from(document.querySelectorAll('.gallery-thumb img')).map(i=>i.src);
-let lbIdx=0;
-function openLightbox(idx){
-  lbIdx=idx;
-  const lb=document.getElementById('lightbox');
-  document.getElementById('lightboxImg').src=galleryImgs[lbIdx];
+// Lightbox — supports multiple image sets
+let lbImgs=[],lbIdx=0;
+function openLightbox(imgs,idx){
+  lbImgs=imgs;lbIdx=idx;
+  document.getElementById('lightboxImg').src=lbImgs[lbIdx];
   const strip=document.getElementById('lightboxThumbs');
-  strip.innerHTML=galleryImgs.map((s,i)=>`<img src="${s}" class="${i===lbIdx?'active':''}" onclick="navLightbox(${i-lbIdx})">`).join('');
-  lb.classList.add('active');
+  strip.innerHTML=lbImgs.length>1?lbImgs.map((s,i)=>`<img src="${s}" class="${i===lbIdx?'active':''}" onclick="navLightbox(${i-lbIdx})">`).join(''):'';
+  document.getElementById('lightbox').classList.add('active');
   document.body.style.overflow='hidden';
 }
 function closeLightbox(){
@@ -716,11 +719,25 @@ function closeLightbox(){
   document.body.style.overflow='';
 }
 function navLightbox(d){
-  lbIdx=(lbIdx+d+galleryImgs.length)%galleryImgs.length;
-  document.getElementById('lightboxImg').src=galleryImgs[lbIdx];
+  lbIdx=(lbIdx+d+lbImgs.length)%lbImgs.length;
+  document.getElementById('lightboxImg').src=lbImgs[lbIdx];
   document.querySelectorAll('#lightboxThumbs img').forEach((t,i)=>t.classList.toggle('active',i===lbIdx));
 }
-document.querySelectorAll('.gallery-thumb').forEach((t,i)=>t.addEventListener('click',()=>openLightbox(i)));
+// Gallery images
+const galleryImgs=Array.from(document.querySelectorAll('.gallery-thumb img')).map(i=>i.src);
+document.querySelectorAll('.gallery-thumb').forEach((t,i)=>t.addEventListener('click',()=>openLightbox(galleryImgs,i)));
+// Master plan image
+document.querySelector('#masterplan .plan-img-wrap').addEventListener('click',function(){
+  openLightbox([this.querySelector('img').src],0);
+});
+// Floor plan image
+document.querySelector('#floorplan .plan-img-wrap').addEventListener('click',function(){
+  openLightbox([this.querySelector('img').src],0);
+});
+// Amenity images
+const amenityImgs=Array.from(document.querySelectorAll('.amenity-card img')).map(i=>i.src);
+document.querySelectorAll('.amenity-card').forEach((c,i)=>c.addEventListener('click',()=>openLightbox(amenityImgs,i)));
+// Keyboard nav
 document.addEventListener('keydown',e=>{
   if(!document.getElementById('lightbox').classList.contains('active'))return;
   if(e.key==='Escape')closeLightbox();
