@@ -36,12 +36,15 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
 .nav-links a:hover,.nav-links a.active{color:var(--gold)}
 .nav-links a i{font-size:13px;color:var(--gold)}
 .nav-right{display:flex;align-items:center;gap:0;margin-left:auto;flex-shrink:0;position:relative}
-.nav-btn{display:flex;align-items:center;gap:6px;padding:10px 18px;font-size:14px;font-weight:600;border:none;border-radius:4px;cursor:pointer;text-decoration:none;white-space:nowrap}
-.nav-btn.pdf{background:#8b7a3c;color:#fff;border-radius:4px 0 0 4px}
-.nav-btn.pdf i{color:#fff}
-.nav-btn.phone{background:#1c1c1c;color:#fff;border-radius:0 4px 4px 0}
-.nav-btn.callback{background:#e74c3c;color:#fff;font-size:13px;padding:8px 16px;border-radius:4px;position:absolute;right:0;top:calc(100% + 2px)}
+.nav-right .og-block{display:flex;margin:0;background-image:linear-gradient(to right,#444,#1a1a1a);color:#fff;cursor:pointer;border-bottom-left-radius:8px;border-bottom-right-radius:8px;list-style:none;padding:0;overflow:hidden}
+.nav-right .og-block .nav-item{display:flex;align-items:center;justify-content:center;padding:8px 14px;font-size:14px;font-weight:600;white-space:nowrap}
+.nav-right .og-block .nav-item:first-child{border-right:1px solid rgba(255,255,255,.15)}
+.nav-right .og-block .nav-item button{background:none;border:none;color:#fff;cursor:pointer;display:flex;align-items:center;gap:5px;font-size:inherit;font-weight:inherit;padding:0}
+.nav-right .og-block .nav-item a{color:#fff;text-decoration:none;display:flex;align-items:center;gap:5px;font-size:inherit;font-weight:inherit}
+.nav-right .og-block .pdf-img{max-width:26px;margin-right:3px}
+.nav-btn.callback{background:#e74c3c;color:#fff;font-size:13px;padding:8px 16px;border-radius:4px;border:none;cursor:pointer;display:flex;align-items:center;position:absolute;right:0;top:calc(100% + 2px);white-space:nowrap;animation:1.5s linear infinite pulseShadow}
 .nav-btn.callback i{margin-right:4px}
+@keyframes pulseShadow{0%{box-shadow:0 0 0 0 rgba(204,88,16,.7)}70%{box-shadow:0 0 0 10px rgba(204,88,16,0)}100%{box-shadow:0 0 0 0 rgba(204,88,16,0)}}
 
 /* === PAGE LAYOUT: main + sticky sidebar === */
 .page-wrap{display:flex;max-width:1400px;margin:58px auto 0;min-height:100vh}
@@ -274,17 +277,17 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
 @keyframes chatIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 
 /* === ANIMATIONS === */
-/* Shimmer sweep on gold buttons */
-@keyframes shimmer{0%{left:-100%}100%{left:100%}}
-.btn-gold,.dl-btn,.btn-submit,.dl-cost,.pricing-cta .dl-cost,.overview-dl .btn,.plan-actions .btn,.nav-btn.pdf{position:relative;overflow:hidden}
-.btn-gold::after,.dl-btn::after,.btn-submit::after,.dl-cost::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:shimmer 2.5s ease-in-out infinite}
-/* Get It Now sidebar button — wobble + glimmer */
-@keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
-.sidebar-form .btn-submit{animation:wobble 2s ease-in-out infinite}
-.sidebar-form .btn-submit::after{animation:shimmer 2s ease-in-out infinite}
+/* effetMoveGradient — moving gradient on gold buttons (matches original) */
+@keyframes Gradient{0%,to{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes rocking{0%,25%,to{transform:rotate(0)}50%{transform:rotate(2deg)}}
+.btn-gold,.dl-btn,.btn-submit,.dl-cost,.pricing-cta .dl-cost,.overview-dl .btn,.plan-actions .btn{text-shadow:0 3px 6px var(--gold);background:linear-gradient(-45deg,var(--gold),var(--gold-dark),var(--gold),var(--gold-dark));background-size:400% 400%;animation:3s 2s infinite Gradient,3s 2s infinite rocking;color:#fff;border:0}
+/* Get It Now sidebar button — matches original effetMoveGradient + rocking */
+.sidebar-form .btn-submit{animation:3s 2s infinite Gradient,3s 2s infinite rocking}
 /* Download icon bounce in nav */
 @keyframes iconBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-.nav-brochure i,.nav-btn.pdf i{animation:iconBounce 1.5s ease-in-out infinite}
+.nav-brochure i{animation:iconBounce 1.5s ease-in-out infinite}
+.bounce{animation:2s infinite bounce;-webkit-animation:2s infinite bounce}
+@keyframes bounce{0%,20%,50%,80%,to{transform:translateY(0)}40%{transform:translateY(-6px)}60%{transform:translateY(-3px)}}
 /* Instant Call Back phone ring */
 @keyframes ring{0%{transform:rotate(0)}10%{transform:rotate(15deg)}20%{transform:rotate(-13deg)}30%{transform:rotate(10deg)}40%{transform:rotate(-8deg)}50%{transform:rotate(0)}100%{transform:rotate(0)}}
 .nav-btn.callback i{display:inline-block;animation:ring 2s ease-in-out infinite}
@@ -417,9 +420,11 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
       <li><a href="javascript:void(0)" onclick="openModal('Download Brochure','Download Now')" class="nav-brochure"><i class="fas fa-download"></i> Download Brochure</a></li>
     </ul>
     <div class="nav-right">
-      <a href="javascript:void(0)" onclick="openModal('Send Me Costing Details','Send Now')" class="nav-btn pdf"><i class="fas fa-file-pdf"></i> Download Price Sheet</a>
-      <a href="tel:+912246181375" class="nav-btn phone"><i class="fas fa-phone-alt"></i> +91 22461 81375</a>
-      <a href="tel:+912246181375" class="nav-btn callback"><i class="fas fa-phone"></i> Instant Call Back</a>
+      <ul class="og-block">
+        <li class="nav-item new-pdf"><button type="button" onclick="openModal('Download Price Sheet','Download Now')"><img src="images/pdf_icon.png" width="32" height="32" alt="" class="bounce pdf-img"><span>Download Price Sheet</span></button></li>
+        <li class="nav-item driftc"><a href="tel:+912246181375"><i class="fas fa-phone-alt"></i> +91 22461 81375</a></li>
+      </ul>
+      <button type="button" onclick="openModal('Instant Call Back','Request Call Now')" class="nav-btn callback"><i class="fas fa-phone"></i> Instant Call Back</button>
     </div>
   </nav>
 </header>
