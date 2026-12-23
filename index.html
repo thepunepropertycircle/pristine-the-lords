@@ -46,18 +46,19 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
 /* === PAGE LAYOUT: main + sticky sidebar === */
 .page-wrap{display:flex;max-width:1400px;margin:50px auto 0;min-height:100vh}
 .main-content{flex:1;min-width:0}
-.sticky-sidebar{width:var(--sidebar-w);flex-shrink:0;padding:16px 12px;position:sticky;top:50px;height:fit-content;align-self:flex-start}
-.sidebar-form{background:#fff;border-radius:4px;padding:20px 16px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.sticky-sidebar{width:var(--sidebar-w);flex-shrink:0;padding:16px 12px;min-width:0;overflow:hidden}
+.sidebar-form{background:#fff;border-radius:4px;padding:20px 16px;box-shadow:0 2px 8px rgba(0,0,0,.1);position:sticky;top:60px}
 .sidebar-form h3{font-size:16px;font-weight:700;text-align:center;margin-bottom:4px}
 .sidebar-form .sub{font-size:12px;color:var(--text-muted);text-align:center;margin-bottom:14px}
 .sidebar-form .form-group{margin-bottom:10px}
-.sidebar-form input,.sidebar-form select{width:100%;padding:9px 12px;border:1px solid #ddd;border-radius:4px;font-size:13px;font-family:inherit}
-.sidebar-form input:focus,.sidebar-form select:focus{outline:none;border-color:var(--gold)}
+.sidebar-form input:not([type="checkbox"]),.sidebar-form select{width:100%;padding:9px 12px;border:1px solid #ddd;border-radius:4px;font-size:13px;font-family:inherit}
+.sidebar-form input:not([type="checkbox"]):focus,.sidebar-form select:focus{outline:none;border-color:var(--gold)}
 .sidebar-form .phone-row{display:flex;gap:6px}
 .sidebar-form .phone-row select{width:85px;flex-shrink:0}
 .sidebar-form .phone-row input{flex:1}
 .sidebar-form .check-row{display:flex;align-items:flex-start;gap:6px;font-size:11px;color:var(--text-muted);margin-top:6px}
 .sidebar-form .check-row input{margin-top:2px;flex-shrink:0}
+.sidebar-form .check-row label{flex:1;min-width:0;overflow-wrap:break-word}
 .sidebar-form .btn-submit{width:100%;margin-top:12px;background:var(--gold);color:#fff;padding:10px;border:none;border-radius:4px;font-size:14px;font-weight:600;cursor:pointer}
 .sidebar-form .btn-submit:hover{background:var(--gold-dark)}
 
@@ -189,23 +190,24 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
 /* Popup Modal */
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
 .modal-overlay.hidden{display:none}
-.modal{background:#fff;border-radius:6px;max-width:680px;width:100%;overflow:hidden;position:relative;display:flex}
-.modal-close{position:absolute;top:12px;right:14px;font-size:22px;cursor:pointer;color:#333;z-index:1;background:none;border:none;line-height:1}
+.modal{background:#fff;border-radius:6px;max-width:680px;width:100%;overflow:hidden;position:relative;display:flex;max-height:90vh}
+.modal-close{position:absolute;top:8px;right:10px;font-size:28px;cursor:pointer;color:#666;z-index:10;background:#fff;border:none;line-height:1;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.modal-close:hover{color:#000;background:#f0f0f0}
 .modal-left{width:200px;padding:24px 18px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:16px}
 .modal-left .logo-wrap{text-align:center}
 .modal-left .logo-wrap img{height:50px;width:auto}
 .modal-left h4{font-size:14px;color:var(--gold);font-weight:600}
 .promise-item{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--gold-dark);font-weight:500}
 .promise-item i{font-size:16px;color:var(--gold);width:20px;text-align:center}
-.modal-right{flex:1;padding:0}
+.modal-right{flex:1;padding:0;overflow-y:auto}
 .modal-header{background:linear-gradient(135deg,var(--gold),var(--gold-dark));padding:16px 24px;text-align:center}
 .modal-header h3{color:#fff;font-size:18px;font-weight:700}
 .modal-body{padding:20px 24px}
 .modal-body .tagline{font-size:13px;margin-bottom:14px}
 .modal-body .tagline span{color:#e74c3c;font-weight:600}
 .modal-body .form-group{margin-bottom:10px}
-.modal-body input,.modal-body select{width:100%;padding:10px 14px;border:1px solid #ddd;border-radius:4px;font-size:13px;font-family:inherit}
-.modal-body input:focus,.modal-body select:focus{outline:none;border-color:var(--gold)}
+.modal-body input:not([type="checkbox"]),.modal-body select{width:100%;padding:10px 14px;border:1px solid #ddd;border-radius:4px;font-size:13px;font-family:inherit}
+.modal-body input:not([type="checkbox"]):focus,.modal-body select:focus{outline:none;border-color:var(--gold)}
 .modal-body .phone-row{display:flex;gap:8px}
 .modal-body .phone-row select{width:100px;flex-shrink:0}
 .modal-body .phone-row input{flex:1}
@@ -588,7 +590,7 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
 </nav>
 
 <!-- POPUP MODAL -->
-<div class="modal-overlay" id="brochureModal">
+<div class="modal-overlay hidden" id="brochureModal" onclick="if(event.target===this)this.classList.add('hidden')">
   <div class="modal">
     <button class="modal-close" onclick="document.getElementById('brochureModal').classList.add('hidden')">&times;</button>
     <div class="modal-left">
