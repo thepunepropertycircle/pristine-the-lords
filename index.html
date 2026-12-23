@@ -97,13 +97,17 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
 .overview-dl{margin-top:16px;text-align:center}
 
 /* Pricing */
+.pricing-layout{display:flex;gap:20px;align-items:flex-start}
+.pricing-left{flex:1;min-width:0}
+.pricing-right{width:280px;flex-shrink:0;text-align:center}
+.pricing-right img{width:100%;border-radius:4px;border:1px solid #eee;margin-bottom:12px}
 .pricing-table{width:100%;border-collapse:collapse;font-size:13px}
 .pricing-table th{background:var(--gold);color:#fff;padding:10px 14px;text-align:left;font-weight:600;font-size:12px}
 .pricing-table td{padding:12px 14px;border-bottom:1px solid #eee}
 .pricing-table .type{font-weight:600;color:var(--navy)}
 .pricing-table .price{color:var(--gold-dark);font-weight:700}
 .pricing-table .action-link{display:inline-block;background:var(--gold);color:#fff;padding:4px 12px;border-radius:3px;font-size:11px;font-weight:600;text-decoration:none;cursor:pointer}
-.pricing-cta{margin-top:20px;text-align:right}
+.pricing-cta{margin-top:20px;text-align:center}
 .pricing-cta .dl-cost{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#fff;padding:8px 16px;border-radius:4px;font-size:12px;font-weight:600;text-decoration:none;border:none;cursor:pointer}
 
 /* Plan */
@@ -112,19 +116,26 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
 .plan-img-wrap:hover{opacity:.9}
 .plan-actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
 
-/* Floor plan tabs */
-.floor-tabs{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
-.floor-tab{display:flex;align-items:center;gap:6px;padding:10px 20px;border:none;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;background:var(--gold);color:#fff;transition:all .2s}
-.floor-tab i{font-size:12px}
-.floor-tab.active,.floor-tab:hover{background:var(--gold-dark)}
+/* Floor plan cards — side by side */
+.floorplan-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fp-card{border:1px solid #eee;border-radius:6px;overflow:hidden;background:#fff;cursor:pointer}
+.fp-card img{width:100%;height:auto;display:block}
+.fp-card .fp-label{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--gold);color:#fff;padding:10px;font-size:13px;font-weight:600}
+.fp-card .fp-label i{font-size:12px}
+.fp-card:hover .fp-label{background:var(--gold-dark)}
 
-/* Amenities — large cards with text overlay */
+/* Amenities — carousel with arrows */
+.amenities-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.amenities-wrap{position:relative}
 .amenities-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .amenity-card{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:4/3;cursor:pointer}
 .amenity-card img{width:100%;height:100%;object-fit:cover;display:block}
 .amenity-card .label{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.7));padding:12px 14px 10px;color:#fff;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
-.amenities-dl{margin-top:14px;text-align:right}
-.amenities-dl a{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#fff;padding:7px 14px;border-radius:4px;font-size:12px;font-weight:600;text-decoration:none}
+.amenity-card.hidden-card{display:none}
+.amenity-arrow{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.35);border:none;color:#fff;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2;transition:background .2s}
+.amenity-arrow:hover{background:rgba(0,0,0,.55)}
+.amenity-prev{left:-12px}
+.amenity-next{right:-12px}
 
 /* Gallery — horizontal strip */
 .gallery-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
@@ -147,8 +158,11 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
 .loc-actions{margin-top:14px;display:flex;gap:10px}
 .loc-actions a{display:inline-flex;align-items:center;gap:5px;background:var(--gold);color:#fff;padding:7px 14px;border-radius:4px;font-size:12px;font-weight:600;text-decoration:none}
 
+/* Location header */
+.location-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 /* Virtual Tour */
-.vt-section{position:relative;min-height:300px;overflow:hidden;border-radius:0;margin:12px 0}
+.vt-heading{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--gold);margin-bottom:0;padding:28px 24px 14px;background:#fff}
+.vt-section{position:relative;min-height:300px;overflow:hidden;border-radius:0;margin:0 0 12px}
 .vt-bg{position:absolute;inset:0}
 .vt-bg img{width:100%;height:100%;object-fit:cover}
 .vt-overlay{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:40px}
@@ -175,8 +189,7 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
 .faq-item{border-bottom:1px solid #eee}
 .faq-q{display:flex;align-items:center;justify-content:space-between;padding:14px 0;cursor:pointer;font-size:14px;font-weight:500;color:var(--text);gap:12px}
 .faq-q:hover{color:var(--gold)}
-.faq-q i{color:var(--gold);font-size:11px;transition:transform .2s;flex-shrink:0}
-.faq-item.open .faq-q i{transform:rotate(180deg)}
+.faq-q .faq-icon{color:var(--gold);font-size:18px;flex-shrink:0;font-style:normal;font-weight:400;line-height:1}
 .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;font-size:13px;color:#555;line-height:1.7}
 .faq-item.open .faq-a{max-height:500px}
 .faq-a-inner{padding-bottom:14px}
@@ -294,6 +307,9 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
   .hero-card{max-width:100%}
   .amenities-grid{grid-template-columns:1fr 1fr}
   .gallery-grid{grid-template-columns:1fr 1fr}
+  .floorplan-grid{grid-template-columns:1fr}
+  .pricing-layout{flex-direction:column}
+  .pricing-right{width:100%}
 }
 /* Lightbox */
 .lightbox-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.92);z-index:10000;display:none;align-items:center;justify-content:center}
@@ -395,27 +411,32 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
 <!-- PRICING -->
 <section class="section" id="pricing">
   <h2 class="section-heading">Pristine The Lords Pricing And Carpet Area</h2>
-  <div style="overflow-x:auto">
-    <table class="pricing-table">
-      <thead><tr><th>Type</th><th>Carpet Area</th><th>Price</th><th></th></tr></thead>
-      <tbody>
-        <tr><td class="type">3 BHK</td><td>1583 - 1600 SqFt</td><td class="price">&#8377; 3.09 - 3.12 Cr Onwards</td><td><span class="action-link">Price Breakup</span></td></tr>
-        <tr><td class="type">3.5 BHK</td><td>1739 SqFt</td><td class="price">&#8377; 3.39 Cr Onwards</td><td><span class="action-link">Price Breakup</span></td></tr>
-        <tr><td class="type">4.5 BHK</td><td>1996 - 2005 SqFt</td><td class="price">&#8377; 3.89 - 3.91 Cr Onwards</td><td><span class="action-link">Price Breakup</span></td></tr>
-        <tr><td class="type">4 BHK Duplex Sky Villa</td><td>2616 SqFt</td><td class="price">&#8377; 5.91 Cr Onwards</td><td><span class="action-link">Price Breakup</span></td></tr>
-        <tr><td class="type">5 BHK Duplex Sky Villa</td><td>3397 SqFt</td><td class="price">&#8377; 7.68 Cr Onwards</td><td><span class="action-link">Price Breakup</span></td></tr>
-      </tbody>
-    </table>
+  <div class="pricing-layout">
+    <div class="pricing-left">
+      <div style="overflow-x:auto">
+        <table class="pricing-table">
+          <thead><tr><th>Type</th><th>Carpet Area</th><th>Price</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="type">3 BHK</td><td>1583 - 1600 SqFt</td><td class="price">&#8377; 3.09 Cr - 3.12 Cr Onwards</td><td><span class="action-link">Price Breakup</span></td></tr>
+            <tr><td class="type">3.5 BHK</td><td>1739 SqFt</td><td class="price">&#8377; 3.39 Cr Onwards</td><td><span class="action-link">Price Breakup</span></td></tr>
+            <tr><td class="type">4.5 BHK</td><td>1996 - 2005 SqFt</td><td class="price">&#8377; 3.89 Cr - 3.91 Cr Onwards</td><td><span class="action-link">Price Breakup</span></td></tr>
+            <tr><td class="type">4 BHK Duplex Sky Villa</td><td>2616 SqFt</td><td class="price">&#8377; 5.91 Cr Onwards</td><td><span class="action-link">Price Breakup</span></td></tr>
+            <tr><td class="type">5 BHK Duplex Sky Villa</td><td>3397 SqFt</td><td class="price">&#8377; 7.68 Cr Onwards</td><td><span class="action-link">Price Breakup</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="pricing-right">
+      <img src="images/pricing_0.webp" alt="Costing Details">
+      <a href="#enquire" class="dl-cost"><i class="fas fa-download"></i> Download Costing Details</a>
+    </div>
   </div>
   <div class="pricing-cards" style="display:none">
-    <div class="pricing-card"><div class="pc-type">3 BHK</div><div class="pc-area">1583 - 1600 SqFt</div><div class="pc-price">&#8377; 3.09 - 3.12 Cr Onwards</div><span class="pc-btn">Price Breakup</span></div>
+    <div class="pricing-card"><div class="pc-type">3 BHK</div><div class="pc-area">1583 - 1600 SqFt</div><div class="pc-price">&#8377; 3.09 Cr - 3.12 Cr Onwards</div><span class="pc-btn">Price Breakup</span></div>
     <div class="pricing-card"><div class="pc-type">3.5 BHK</div><div class="pc-area">1739 SqFt</div><div class="pc-price">&#8377; 3.39 Cr Onwards</div><span class="pc-btn">Price Breakup</span></div>
-    <div class="pricing-card"><div class="pc-type">4.5 BHK</div><div class="pc-area">1996 - 2005 SqFt</div><div class="pc-price">&#8377; 3.89 - 3.91 Cr Onwards</div><span class="pc-btn">Price Breakup</span></div>
+    <div class="pricing-card"><div class="pc-type">4.5 BHK</div><div class="pc-area">1996 - 2005 SqFt</div><div class="pc-price">&#8377; 3.89 Cr - 3.91 Cr Onwards</div><span class="pc-btn">Price Breakup</span></div>
     <div class="pricing-card"><div class="pc-type">4 BHK Duplex Sky Villa</div><div class="pc-area">2616 SqFt</div><div class="pc-price">&#8377; 5.91 Cr Onwards</div><span class="pc-btn">Price Breakup</span></div>
     <div class="pricing-card"><div class="pc-type">5 BHK Duplex Sky Villa</div><div class="pc-area">3397 SqFt</div><div class="pc-price">&#8377; 7.68 Cr Onwards</div><span class="pc-btn">Price Breakup</span></div>
-  </div>
-  <div class="pricing-cta">
-    <a href="#enquire" class="dl-cost"><i class="fas fa-download"></i> Download Costing Details</a>
   </div>
 </section>
 
@@ -425,39 +446,49 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
   <div class="plan-img-wrap">
     <img src="images/sitefloorplan_0.webp" alt="Pristine The Lords Master Plan">
   </div>
+  <div class="plan-actions">
+    <a href="#enquire" class="btn btn-gold" style="width:100%;justify-content:center;padding:12px"><i class="fas fa-download"></i> Download Masterplan</a>
+  </div>
 </section>
 
 <!-- FLOOR PLAN -->
 <section class="section" id="floorplan">
   <h2 class="section-heading">Pristine The Lords Floor Plan</h2>
-  <div class="plan-img-wrap" id="floorplan-img">
-    <img src="images/sitefloorplan2_0.webp" alt="3 BHK Floor Plan">
-  </div>
-  <div class="floor-tabs">
-    <button class="floor-tab active"><i class="fas fa-download"></i> 3 BHK 1600 SqFt</button>
-    <button class="floor-tab"><i class="fas fa-download"></i> 4.5 BHK 1963 SqFt</button>
+  <div class="floorplan-grid">
+    <div class="fp-card">
+      <img src="images/sitefloorplan2_0.webp" alt="3 BHK Floor Plan">
+      <div class="fp-label"><i class="fas fa-download"></i> 3 BHK-1600 SqFt</div>
+    </div>
+    <div class="fp-card">
+      <img src="images/sitefloorplan2_1.webp" alt="4.5 BHK Floor Plan">
+      <div class="fp-label"><i class="fas fa-download"></i> 4.5 BHK-1963 SqFt</div>
+    </div>
   </div>
 </section>
 
 <!-- AMENITIES -->
 <section class="section" id="amenities">
-  <h2 class="section-heading">Amenities Of Pristine The Lords</h2>
-  <div class="amenities-grid">
-    <div class="amenity-card"><img src="images/amenities_0.webp" alt="Half Basketball"><div class="label">Half Basketball</div></div>
-    <div class="amenity-card"><img src="images/amenities_1.webp" alt="VR Games"><div class="label">VR Games</div></div>
-    <div class="amenity-card"><img src="images/amenities_2.webp" alt="Banquet Hall"><div class="label">Banquet Hall</div></div>
-    <div class="amenity-card"><img src="images/amenities_3.webp" alt="Chess Pavillion"><div class="label">Chess Pavillion</div></div>
-    <div class="amenity-card"><img src="images/amenities_4.webp" alt="Foot Billiards"><div class="label">Foot Billiards</div></div>
-    <div class="amenity-card"><img src="images/amenities_5.webp" alt="Golf Simulator"><div class="label">Golf Simulator</div></div>
-    <div class="amenity-card"><img src="images/amenities_6.webp" alt="Half Basketball"><div class="label">Half Basketball</div></div>
-    <div class="amenity-card"><img src="images/amenities_7.webp" alt="Kid's Creche"><div class="label">Kid's Creche</div></div>
-    <div class="amenity-card"><img src="images/amenities_8.webp" alt="Rooftop Lounge"><div class="label">Rooftop Lounge</div></div>
-    <div class="amenity-card"><img src="images/amenities_9.webp" alt="Snakes & Ladders"><div class="label">Snakes &amp; Ladders</div></div>
-    <div class="amenity-card"><img src="images/amenities_10.webp" alt="Spa"><div class="label">Spa</div></div>
-    <div class="amenity-card"><img src="images/amenities_11.webp" alt="Temperature-Controlled Pool"><div class="label">Temperature-Controlled Pool</div></div>
+  <div class="amenities-header">
+    <h2 class="section-heading" style="margin-bottom:0">Amenities Of Pristine The Lords</h2>
+    <a href="#enquire" class="btn btn-gold"><i class="fas fa-download"></i> Download Amenities</a>
   </div>
-  <div class="amenities-dl">
-    <a href="#enquire"><i class="fas fa-download"></i> Download Amenities</a>
+  <div class="amenities-wrap">
+    <button class="amenity-arrow amenity-prev" onclick="amenityNav(-1)">&#8249;</button>
+    <div class="amenities-grid" id="amenitiesGrid">
+      <div class="amenity-card"><img src="images/amenities_0.webp" alt="Half Basketball"><div class="label">Half Basketball</div></div>
+      <div class="amenity-card"><img src="images/amenities_2.webp" alt="Banquet Hall"><div class="label">Banquet Hall</div></div>
+      <div class="amenity-card"><img src="images/amenities_4.webp" alt="Foot Billiards"><div class="label">Foot Billiards</div></div>
+      <div class="amenity-card"><img src="images/amenities_1.webp" alt="VR Games"><div class="label">VR Games</div></div>
+      <div class="amenity-card"><img src="images/amenities_3.webp" alt="Chess Pavillion"><div class="label">Chess Pavillion</div></div>
+      <div class="amenity-card"><img src="images/amenities_5.webp" alt="Golf Simulator"><div class="label">Golf Simulator</div></div>
+      <div class="amenity-card"><img src="images/amenities_6.webp" alt="Half Basketball"><div class="label">Half Basketball</div></div>
+      <div class="amenity-card"><img src="images/amenities_8.webp" alt="Rooftop Lounge"><div class="label">Rooftop Lounge</div></div>
+      <div class="amenity-card"><img src="images/amenities_10.webp" alt="Spa"><div class="label">Spa</div></div>
+      <div class="amenity-card"><img src="images/amenities_7.webp" alt="Kid's Creche"><div class="label">Kid's Creche</div></div>
+      <div class="amenity-card"><img src="images/amenities_9.webp" alt="Snakes & Ladders"><div class="label">Snakes &amp; Ladders</div></div>
+      <div class="amenity-card"><img src="images/amenities_11.webp" alt="Temperature-Controlled Pool"><div class="label">Temperature-Controlled Pool</div></div>
+    </div>
+    <button class="amenity-arrow amenity-next" onclick="amenityNav(1)">&#8250;</button>
   </div>
 </section>
 
@@ -477,7 +508,10 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
 
 <!-- LOCATION -->
 <section class="section" id="location">
-  <h2 class="section-heading">Pristine The Lords Location Map And Connectivity</h2>
+  <div class="location-header">
+    <h2 class="section-heading" style="margin-bottom:0">Pristine The Lords Location Map And Connectivity</h2>
+    <a href="#enquire" class="btn btn-gold"><i class="fas fa-directions"></i> Get Directions</a>
+  </div>
   <div class="location-grid">
     <div class="map-wrap">
       <img src="images/address_section_0.webp" alt="Pristine The Lords Location">
@@ -491,20 +525,18 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
         <li><i class="fas fa-train"></i><span class="place">Pune Junction Railway Station</span><span class="time">30 mins</span></li>
         <li><i class="fas fa-plane"></i><span class="place">Pune International Airport</span><span class="time">38 mins</span></li>
       </ul>
-      <div class="loc-actions">
-        <a href="#enquire"><i class="fas fa-directions"></i> Get Directions</a>
-      </div>
     </div>
   </div>
 </section>
 
 <!-- VIRTUAL TOUR -->
+<h2 class="vt-heading">Virtual Tour Request</h2>
 <section class="vt-section" id="sitevisit">
   <div class="vt-bg"><img src="images/sitevisit_0.webp" alt="Virtual Site Visit"></div>
   <div class="vt-overlay">
+    <div class="vt-play" onclick="document.getElementById('brochureModal').classList.remove('hidden')"><i class="fas fa-play"></i></div>
     <div class="vt-title">Virtual Site Visit</div>
     <div class="vt-sub">Pristine The Lords</div>
-    <div class="vt-play" onclick="document.getElementById('brochureModal').classList.remove('hidden')"><i class="fas fa-play"></i></div>
   </div>
 </section>
 
@@ -513,16 +545,21 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
   <div class="dev-logo">
     <img src="images/developer_0.svg" alt="Pristine Properties">
   </div>
-  <h2 class="section-heading" style="text-align:center">About Pristine Properties</h2>
+  <h2 style="text-align:center;font-size:22px;font-weight:700;margin-bottom:16px">About Pristine Properties</h2>
   <div class="dev-chat"><a href="#enquire"><i class="fas fa-comments"></i> Chat with us</a></div>
   <p class="dev-text">
     Pristine Developers is a prominent real estate firm based in Pune, India. The 30+ year experienced developer is known for delivering high-quality residential projects in the Pune region. The modern approach coupled with traditional beliefs and mottos, makes the developer's name stand out in the real estate sector. With focus to luxury segment with modern amenities, the developer aims to provide affordable options for all homebuyers.
   </p>
   <div class="rera-box">
     <h3>RERA Information</h3>
-    <div class="rera-num">Pristine The Lords MahaRERA — P52100078557</div>
-    <p>According to the RERA Act 2016 of the Government of India, all projects of the Pristine Properties including the Pristine The Lords, are listed on the Maharashtra Government's RERA website under registered projects.</p>
-    <p style="margin-top:6px"><a href="https://maharera.maharashtra.gov.in/" target="_blank" rel="noopener">maharera.maharashtra.gov.in</a></p>
+    <div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap">
+      <img src="images/developer_1.webp" alt="MahaRERA QR Code" style="width:100px;height:auto;border-radius:4px">
+      <div style="flex:1;min-width:200px">
+        <div class="rera-num">Pristine The Lords MahaRERA —<br>P52100078557</div>
+        <p>According to the RERA Act 2016 of the Government of India, all projects of the Pristine Properties including the Pristine The Lords, are listed on the Maharashtra Government's RERA website under registered projects.</p>
+        <p style="margin-top:6px"><a href="https://maharera.maharashtra.gov.in/" target="_blank" rel="noopener">maharera.maharashtra.gov.in</a></p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -531,14 +568,14 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
   <h2 class="section-heading">Frequently Asked Questions About Pristine The Lords</h2>
   <div class="faq-list">
     <div class="faq-item open">
-      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What is the price of Pristine The Lords?<i class="fas fa-chevron-down"></i></div>
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What is the price of Pristine The Lords?<span class="faq-icon">+</span></div>
       <div class="faq-a"><div class="faq-a-inner">Prices at Pristine The Lords start from &#8377; 3.09 Cr Onwards: 3 BHK (1583 sq ft carpet) from 3.09 Cr - 3.12 Cr Onwards; 3.5 BHK (1739 sq ft carpet) from 3.39 Cr Onwards; 4.5 BHK (1996 sq ft carpet) from 3.89 Cr - 3.91 Cr Onwards; 4 BHK Duplex Sky Villa (2616 sq ft carpet) from 5.91 Cr Onwards; 5 BHK Duplex Sky Villa (3397 sq ft carpet) from 7.68 Cr Onwards.</div></div>
     </div>
-    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Where is Pristine The Lords located?<i class="fas fa-chevron-down"></i></div><div class="faq-a"><div class="faq-a-inner">Pristine The Lords is located at Krantikari Satguru Sevalal Maharaj Chowk, Wakeshwar Road, Baner - Pashan Link Rd, Pashan, Pune, Maharashtra 411021.</div></div></div>
-    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What is the possession date of Pristine The Lords?<i class="fas fa-chevron-down"></i></div><div class="faq-a"><div class="faq-a-inner">Possession of Pristine The Lords is scheduled for December 2028.</div></div></div>
-    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Which configurations are available at Pristine The Lords?<i class="fas fa-chevron-down"></i></div><div class="faq-a"><div class="faq-a-inner">Pristine The Lords offers 3, 3.5, 4.5 BHK &amp; Villas of G+ 2P + 34 Floors on a 3.2 Acres land parcel.</div></div></div>
-    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What amenities does Pristine The Lords offer?<i class="fas fa-chevron-down"></i></div><div class="faq-a"><div class="faq-a-inner">Amenities include half basketball, VR games, banquet hall, chess pavillion, foot billiards, golf simulator, kid's creche, rooftop lounge, snakes &amp; ladders, spa, temperature-controlled pool, rooftop theatre, infinity pool, indoor games, and 2 covered parking spaces.</div></div></div>
-    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Is Pristine The Lords RERA registered?<i class="fas fa-chevron-down"></i></div><div class="faq-a"><div class="faq-a-inner">Yes. MahaRERA: P52100078557. Verify at <a href="https://maharera.maharashtra.gov.in/" target="_blank" rel="noopener">maharera.maharashtra.gov.in</a>.</div></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Where is Pristine The Lords located?<span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">Pristine The Lords is located at Krantikari Satguru Sevalal Maharaj Chowk, Wakeshwar Road, Baner - Pashan Link Rd, Pashan, Pune, Maharashtra 411021.</div></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What is the possession date of Pristine The Lords?<span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">Possession of Pristine The Lords is scheduled for December 2028.</div></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Which configurations are available at Pristine The Lords?<span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">Pristine The Lords offers 3, 3.5, 4.5 BHK &amp; Villas of G+ 2P + 34 Floors on a 3.2 Acres land parcel.</div></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What amenities does Pristine The Lords offer?<span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">Amenities include half basketball, VR games, banquet hall, chess pavillion, foot billiards, golf simulator, kid's creche, rooftop lounge, snakes &amp; ladders, spa, temperature-controlled pool, rooftop theatre, infinity pool, indoor games, and 2 covered parking spaces.</div></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Is Pristine The Lords RERA registered?<span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">Yes. MahaRERA: P52100078557. Verify at <a href="https://maharera.maharashtra.gov.in/" target="_blank" rel="noopener">maharera.maharashtra.gov.in</a>.</div></div></div>
   </div>
 </section>
 
@@ -574,7 +611,7 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
     <p style="margin-top:8px"><strong>Site Address:</strong> Pristine The Lords, Krantikari Satguru Sevalal Maharaj Chowk, Wakeshwar Road, Baner - Pashan Link Rd, Pashan, Pune, Maharashtra 411021</p>
     <p style="margin-top:8px"><strong>Contact Us:</strong> Corporate Office: Pristine Properties: 5th Floor, Fortune House, Office 501/502, Prabhat Rd, Erandwane, Pune, Maharashtra 411004.</p>
     <p style="margin-top:8px"><strong>Disclaimer:</strong> We are an authorised marketing partner for this project. Provided content is given by respective owners and this website and content is for information purpose only. Prices mentioned are subject to change without prior notice and properties mentioned are subject to availability.</p>
-    <p style="margin-top:8px">Copyright &copy; 2025</p>
+    <p style="margin-top:8px">Copyright &copy; 2026</p>
     <div class="footer-links">
       <a href="#">Terms &amp; Conditions</a>
       <a href="#">Privacy Policy</a>
@@ -661,15 +698,31 @@ body{font-family:'Roboto',sans-serif;color:var(--text);background:#eee;line-heig
 </div>
 
 <script>
-const fpImages=['images/sitefloorplan2_0.webp','images/sitefloorplan2_1.webp'];
-document.querySelectorAll('.floor-tab').forEach((tab,i)=>{
-  tab.addEventListener('click',()=>{
-    document.querySelectorAll('.floor-tab').forEach(t=>t.classList.remove('active'));
-    tab.classList.add('active');
-    const img=document.querySelector('#floorplan-img img');
-    if(img&&fpImages[i])img.src=fpImages[i];
+// Amenities carousel
+let amenityPage=0;
+const AMENITY_PER_PAGE=6;
+function amenityNav(dir){
+  const cards=document.querySelectorAll('#amenitiesGrid .amenity-card');
+  const totalPages=Math.ceil(cards.length/AMENITY_PER_PAGE);
+  amenityPage=(amenityPage+dir+totalPages)%totalPages;
+  cards.forEach((c,i)=>{
+    const show=i>=amenityPage*AMENITY_PER_PAGE&&i<(amenityPage+1)*AMENITY_PER_PAGE;
+    c.classList.toggle('hidden-card',!show);
+  });
+}
+amenityNav(0);
+
+// FAQ toggle icon
+document.querySelectorAll('.faq-q').forEach(q=>{
+  const orig=q.getAttribute('onclick');
+  q.setAttribute('onclick','');
+  q.addEventListener('click',function(){
+    this.parentElement.classList.toggle('open');
+    const icon=this.querySelector('.faq-icon');
+    if(icon)icon.textContent=this.parentElement.classList.contains('open')?'−':'+';
   });
 });
+document.querySelectorAll('.faq-item.open .faq-icon').forEach(i=>{i.textContent='−';});
 document.querySelectorAll('.nav-links a,.mob-nav a').forEach(a=>{
   a.addEventListener('click',()=>{
     document.querySelectorAll('.nav-links a').forEach(l=>l.classList.remove('active'));
@@ -730,10 +783,9 @@ document.querySelectorAll('.gallery-thumb').forEach((t,i)=>t.addEventListener('c
 document.querySelector('#masterplan .plan-img-wrap').addEventListener('click',function(){
   openLightbox([this.querySelector('img').src],0);
 });
-// Floor plan image
-document.querySelector('#floorplan .plan-img-wrap').addEventListener('click',function(){
-  openLightbox([this.querySelector('img').src],0);
-});
+// Floor plan images
+const fpImgs=Array.from(document.querySelectorAll('.fp-card img')).map(i=>i.src);
+document.querySelectorAll('.fp-card').forEach((c,i)=>c.addEventListener('click',()=>openLightbox(fpImgs,i)));
 // Amenity images
 const amenityImgs=Array.from(document.querySelectorAll('.amenity-card img')).map(i=>i.src);
 document.querySelectorAll('.amenity-card').forEach((c,i)=>c.addEventListener('click',()=>openLightbox(amenityImgs,i)));
