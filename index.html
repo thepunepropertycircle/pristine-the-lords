@@ -814,16 +814,24 @@ var mobNav=document.querySelector('.mob-action');
 if(mobNav)mobNav.classList.remove('sf-hidden');
 }
 
-// Fix floating brochure button — no wrapper sizing needed, image has own position:fixed in original CSS
+// Fix floating brochure button
 (function fixBrochure(){
-if(window.innerWidth<992) return;
 var dbWrap=document.querySelector('.download-brochure');
 if(!dbWrap) return;
+if(window.innerWidth<992){
+var mobBtn=dbWrap.querySelector('.mob_brochure button');
+var mobImg=dbWrap.querySelector('.mob_brochure img');
+if(mobBtn&&mobImg){
+var s=mobBtn.style;s.position='fixed';s.left='5px';s.top='35%';s.zIndex='999';s.width='48px';s.height='144px';s.padding='0';s.border='none';s.background='none';
+mobImg.style.position='static';mobImg.style.width='100%';mobImg.style.height='100%';
+}
+}else{
 dbWrap.style.pointerEvents='none';
 var dbBtn=dbWrap.querySelector('.desk_brochure');
 if(dbBtn) dbBtn.style.pointerEvents='auto';
 var dbImg=dbWrap.querySelector('.desk_brochure img');
 if(dbImg) dbImg.style.pointerEvents='auto';
+}
 })();
 
 // Form submit handler
