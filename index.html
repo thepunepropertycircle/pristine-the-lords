@@ -611,7 +611,7 @@ var num=inp.value.trim();
 if(!num||num.length<10){inp.style.borderColor='#b4321a';inp.placeholder='Enter 10-digit number';return;}
 btn.disabled=true;btn.textContent='Submitting...';
 var cc=wrap.querySelector('select');
-sendToSheet({source:'Chatbot',mobile:num,country:cc?'+'+cc.value:'',chatChoice:choice||''});
+sendToSheet({source:'Pristine The Lords - Chatbot',Mobile:num,Country:cc?'+'+cc.value:'',ChatbotChoice:choice||''});
 userMsg('+91 '+num);
 setTimeout(function(){afterSubmit();},600);
 };
@@ -628,7 +628,7 @@ var btn=wrap.querySelector('button:not(.hbc-skip)');
 var skip=wrap.querySelector('.hbc-skip');
 btn.onclick=function(){
 var name=inp.value.trim();
-if(name){userName=name;userMsg(name);sendToSheet({source:'Chatbot - Name',name:name,chatChoice:choice||''});}
+if(name){userName=name;userMsg(name);sendToSheet({source:'Pristine The Lords - Chatbot Name',Name:name,ChatbotChoice:choice||''});}
 wrap.remove();
 showDone();
 };
@@ -701,6 +701,7 @@ done.innerHTML='<div style="display:flex;align-items:center;gap:6px;color:#1e7a4
 log.appendChild(done);scrollLog();
 setTimeout(function(){
 botMsg("\ud83e\udd1d This Conversation is Auto Closed. Will get back to you shortly, We Will Discuss Further Things On Call \ud83d\ude0a.");
+setTimeout(function(){window.location.href='/thank-you';},2000);
 },1000);
 },1200);
 }
@@ -873,11 +874,9 @@ var sel=f.querySelector('select[name=country]');
 var emailEl=f.querySelector('input[name=email]');
 var wp=f.querySelector('input[name=whatsapp_optin]');
 var sub=f.querySelector('.submitBtn');
-sendToSheet({source:f.id==='form-side-desktop'?'Sidebar Form':'Modal Popup',name:name?name.value.trim():'',email:emailEl?emailEl.value.trim():'',country:sel?sel.value:'India',mobile:mobile?mobile.value.trim():'',whatsapp:wp&&wp.checked?'Yes':'No',enquiry:f.getAttribute('data-enquiry')||'',cta:f.getAttribute('data-cta')||''});
-if(err){err.textContent='Thank you! We will contact you shortly.';err.style.display='block';err.style.color='#fff';err.style.background='#28a745';err.style.padding='8px 12px';err.style.borderRadius='4px';err.style.marginTop='8px';err.style.textAlign='center';}
-if(sub){var ot=sub.textContent;sub.textContent='Submitted!';sub.disabled=true;sub.style.background='#28a745';setTimeout(function(){sub.textContent=ot;sub.disabled=false;sub.style.background='';},3000);}
-f.reset();
-setTimeout(function(){if(err){err.style.display='none';err.style.background='';err.style.color='';err.style.padding='';err.style.borderRadius='';err.style.marginTop='';}},4000);
+sendToSheet({source:f.id==='form-side-desktop'?'Pristine The Lords - Sidebar Form':'Pristine The Lords - Modal Popup',Name:name?name.value.trim():'',Email:emailEl?emailEl.value.trim():'',Country:sel?sel.value:'India',Mobile:mobile?mobile.value.trim():'',WhatsAppOptin:wp&&wp.checked?'Yes':'No',EnquiryType:f.getAttribute('data-enquiry')||'',CTA:f.getAttribute('data-cta')||''});
+if(sub){sub.textContent='Submitted!';sub.disabled=true;sub.style.background='#28a745';}
+setTimeout(function(){window.location.href='/thank-you';},600);
 });
 });
 })();
