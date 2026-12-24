@@ -447,11 +447,11 @@ menu:[
 configQ:"Which configuration you are looking for..",
 configs:["3 BHK","3.5 BHK","4.5 BHK","4 BHK Duplex Sky Villa","5 BHK Duplex Sky Villa","Other","yet to decide"],
 prices:[
-{t:"3 BHK",a:"1554 - 1570 sq.ft.",p:"\u20b9 3.09 Cr - 3.12 Cr*"},
-{t:"3.5 BHK",a:"1706 sq.ft.",p:"\u20b9 3.39 Cr*"},
-{t:"4.5 BHK",a:"1960 - 1968 sq.ft.",p:"\u20b9 3.89 Cr - 3.91 Cr*"},
-{t:"4 BHK Duplex Sky Villa",a:"2890 sq.ft.",p:"\u20b9 5.91 Cr*"},
-{t:"5 BHK Duplex Sky Villa",a:"3755 sq.ft.",p:"\u20b9 7.68 Cr*"}
+{t:"3 BHK",a:"1583 - 1600 SqFt",p:"\u20b9 3.09 Cr - 3.12 Cr Onwards"},
+{t:"3.5 BHK",a:"1739 SqFt",p:"\u20b9 3.39 Cr Onwards"},
+{t:"4.5 BHK",a:"1996 - 2005 SqFt",p:"\u20b9 3.89 Cr - 3.91 Cr Onwards"},
+{t:"4 BHK Duplex Sky Villa",a:"2616 SqFt",p:"\u20b9 5.91 Cr Onwards"},
+{t:"5 BHK Duplex Sky Villa",a:"3397 SqFt",p:"\u20b9 7.68 Cr Onwards"}
 ],
 flowMsgs:{
 price:{text:"Here's the current price sheet. Add your number and I'll unlock it right here.",card:"price",cta:"Unlock prices"},
@@ -511,16 +511,29 @@ log.appendChild(wrap);scrollLog();
 function addPriceCard(locked){
 var card=el('div','hbc-card');
 if(locked)card.classList.add('lk');
+card.style.cssText='flex:none;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.1);max-width:320px;align-self:flex-start';
 var hd=el('div','hbc-ch');
-hd.innerHTML='<span>Pristine The Lords Price Sheet</span><small style="color:'+acc+';background:'+accs+'">'+(locked?'Locked':'Latest')+'</small>';
+hd.style.cssText='display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid #eee';
+hd.innerHTML='<span style="font-size:13px;font-weight:600;color:#3d454a">Price sheet &middot; Pristine The Lords</span><small style="color:#22a55b;background:rgba(34,165,91,.1);padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600">'+(locked?'Locked':'Latest')+'</small>';
 card.appendChild(hd);
 CHAT.prices.forEach(function(p){
 var row=el('div','hbc-pr');
-row.innerHTML='<span>'+p.t+'</span><span>'+p.a+'</span><em>'+p.p+'</em>';
+row.style.cssText='display:grid;grid-template-columns:auto 1fr auto;gap:8px;padding:10px 12px;border-bottom:1px solid #f0f0f0;font-size:13px;align-items:center';
+var typ=el('span','');
+typ.style.cssText='font-weight:600;color:#3d454a;white-space:nowrap';
+typ.textContent=p.t;
+var area=el('span','');
+area.style.cssText='color:#6b7280;text-align:center;font-size:12px';
+area.textContent=p.a;
+var price=el('em','');
+price.style.cssText='font-style:normal;font-weight:600;color:#3d454a;text-align:right;white-space:nowrap;font-size:12px';
+price.textContent=p.p;
+row.appendChild(typ);row.appendChild(area);row.appendChild(price);
 card.appendChild(row);
 });
 if(locked){
 var cf=el('div','hbc-cf');
+cf.style.cssText='padding:10px 12px;text-align:center;font-size:12px;color:#6b7280';
 cf.innerHTML='<span>Share your number to unlock</span>';
 card.appendChild(cf);
 }
@@ -530,6 +543,7 @@ log.appendChild(card);scrollLog();
 function addBrochureCard(locked){
 var card=el('div','hbc-card');
 if(locked)card.classList.add('lk');
+card.style.cssText='flex:none';
 var br=el('div','hbc-br');
 br.style.cssText='display:grid;grid-template-columns:70px 1fr;gap:12px;padding:12px;align-items:center';
 var cov=el('div','hbc-cov');
