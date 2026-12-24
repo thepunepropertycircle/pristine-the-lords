@@ -22,7 +22,7 @@
 ```javascript
 function doPost(e) {
   var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  var data = JSON.parse(e.postData.contents);
+  var data = e.parameter;
   
   sheet.appendRow([
     new Date().toLocaleString('en-IN', {timeZone: 'Asia/Kolkata'}),
@@ -37,9 +37,7 @@ function doPost(e) {
     data.chatChoice || ''
   ]);
   
-  return ContentService
-    .createTextOutput(JSON.stringify({status: 'ok'}))
-    .setMimeType(ContentService.MimeType.JSON);
+  return ContentService.createTextOutput('ok');
 }
 ```
 
