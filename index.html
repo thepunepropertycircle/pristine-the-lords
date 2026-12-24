@@ -350,6 +350,12 @@
  <div class=chat-box-body><div class=chat-box-overlay></div><div class=chat-logs><div id=hb-chat-bot><div class=chat-container><div class=chat-messages-time></div><div class=chat-messages-container aria-live=polite></div><div class=chat-actions-container></div><div class=chat-footer></div></div></div></div></div>
 </div>
 <script>(function(){
+var SHEET_URL='';
+function sendToSheet(data){
+if(!SHEET_URL)return;
+try{navigator.sendBeacon?navigator.sendBeacon(SHEET_URL,JSON.stringify(data)):fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:JSON.stringify(data)});}catch(e){}
+}
+
 var modal=document.getElementById('enqModal');
 var title=document.getElementById('enqModalTitle');
 var form=document.getElementById('form-modal');
@@ -575,6 +581,8 @@ btn.onclick=function(){
 var num=inp.value.trim();
 if(!num||num.length<10){inp.style.borderColor='#b4321a';inp.placeholder='Enter 10-digit number';return;}
 btn.disabled=true;btn.textContent='Submitting...';
+var cc=wrap.querySelector('select');
+sendToSheet({source:'Chatbot',mobile:num,country:cc?'+'+cc.value:'',chatChoice:choice||''});
 userMsg('+91 '+num);
 setTimeout(function(){afterSubmit();},600);
 };
@@ -591,7 +599,7 @@ var btn=wrap.querySelector('button:not(.hbc-skip)');
 var skip=wrap.querySelector('.hbc-skip');
 btn.onclick=function(){
 var name=inp.value.trim();
-if(name){userName=name;userMsg(name);}
+if(name){userName=name;userMsg(name);sendToSheet({source:'Chatbot - Name',name:name,chatChoice:choice||''});}
 wrap.remove();
 showDone();
 };
@@ -825,6 +833,11 @@ var mobile=f.querySelector('input[name=mobile]');
 if(name&&!name.value.trim()){if(err){err.textContent='Please enter your name';err.style.display='block';}return;}
 if(mobile&&!mobile.value.trim()){if(err){err.textContent='Please enter your mobile number';err.style.display='block';}return;}
 if(err){err.textContent='Thank you! We will contact you shortly.';err.style.display='block';err.style.color='green';}
+var sel=f.querySelector('select[name=country]');
+var emailEl=f.querySelector('input[name=email]');
+var wp=f.querySelector('input[name=whatsapp_optin]');
+sendToSheet({source:f.id==='form-side-desktop'?'Sidebar Form':'Modal Popup',name:name?name.value.trim():'',email:emailEl?emailEl.value.trim():'',country:sel?sel.value:'India',mobile:mobile?mobile.value.trim():'',whatsapp:wp&&wp.checked?'Yes':'No',enquiry:f.getAttribute('data-enquiry')||'',cta:f.getAttribute('data-cta')||''});
+f.reset();
 });
 });
 })();
