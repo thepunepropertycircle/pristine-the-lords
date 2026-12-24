@@ -464,7 +464,7 @@ callback:{text:"Sure, our expert will call you right away.",cta:"Call me now"}
 closing:["Thank you{first}. You're all set.","Request saved for Pristine The Lords","Our expert calls you right away"]
 };
 var panel,log,launch,state='closed',choice='',userName='',step='greeting',chatStarted=false;
-var acc='rgb(133,115,62)',accs='rgba(133,115,62,.10)';
+var acc='#fe5b7f',accs='rgba(254,91,127,.10)';
 
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
 
@@ -723,10 +723,25 @@ if(t.closest('.hbc-teaser')){var tea=document.querySelector('.hbc-teaser');if(te
 
 setTimeout(function(){
 var teaser=document.querySelector('.hbc-teaser');
-if(teaser){teaser.classList.remove('sf-hidden');teaser.style.setProperty('display','grid','important');}
+if(teaser){
+teaser.classList.remove('sf-hidden');
+var tx=teaser.querySelector('.hbc-tx');
+if(tx&&!tx.textContent)tx.textContent='\u00d7';
+var nameEl=teaser.querySelector('.hbc-who b');
+if(nameEl&&!nameEl.textContent)nameEl.textContent='Pooja Agarwal';
+var pEl=teaser.querySelector('p');
+if(pEl&&!pEl.textContent.trim())pEl.textContent='Hi! I\'m Pooja, Need help with Pristine The Lords project?';
+var chips=teaser.querySelectorAll('.hbc-chip');
+var labels=['Yes, I need help','No, thanks'];
+chips.forEach(function(c,i){if(!c.textContent&&labels[i])c.textContent=labels[i];});
+teaser.style.setProperty('display','grid','important');
+}
 setTimeout(function(){var t=document.querySelector('.hbc-teaser');if(t)t.style.setProperty('display','none','important');},15000);
 },5000);
 })();
+
+// Fix chip styling: override square (6px) back to capsule (999px)
+document.head.insertAdjacentHTML('beforeend','<style>.hbc .hbc-stack .hbc-chip{border-radius:999px!important}.hbc-teaser .hbc-chip{border-radius:999px!important;border:1px solid #fe5b7f!important;color:#fe5b7f!important;padding:8px 16px!important;font-size:13px!important;background:#fff!important}.hbc-teaser .hbc-chip:hover{background:#fe5b7f!important;color:#fff!important}</style>');
 
 // Amenities/Gallery slider nav
 document.querySelectorAll('.hb-slider .owl-nav button').forEach(function(btn){
