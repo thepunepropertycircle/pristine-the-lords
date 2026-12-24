@@ -354,11 +354,8 @@ var SHEET_URL='https://script.google.com/macros/s/AKfycbxT8vwv4KFc_WkN0wEaMIbNys
 function sendToSheet(data){
 if(!SHEET_URL)return;
 try{
-var f=document.createElement('form');f.method='POST';f.action=SHEET_URL;f.target='_sf';f.style.display='none';
-for(var k in data){if(data.hasOwnProperty(k)){var i=document.createElement('input');i.type='hidden';i.name=k;i.value=data[k]||'';f.appendChild(i);}}
-var iframe=document.getElementById('_sf');
-if(!iframe){iframe=document.createElement('iframe');iframe.id='_sf';iframe.name='_sf';iframe.style.display='none';document.body.appendChild(iframe);}
-document.body.appendChild(f);f.submit();f.remove();
+var p=Object.keys(data).map(function(k){return encodeURIComponent(k)+'='+encodeURIComponent(data[k]||'');}).join('&');
+new Image().src=SHEET_URL+'?'+p;
 }catch(e){}
 }
 
