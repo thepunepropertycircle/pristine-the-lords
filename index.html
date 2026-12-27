@@ -374,12 +374,34 @@ src="https://www.facebook.com/tr?id=1766313008224317&ev=PageView&noscript=1"
 <script>(function(){
 var SHEET_URL='https://script.google.com/macros/s/AKfycbyfO7HIV3D4sdn63SUEFa28qEKMDOnb049mNs_VJkemS5B0XLNibkoI0NoC8b1geeHf/exec';
 function sendToSheet(data){
-if(!SHEET_URL)return;
-try{
 var p=Object.keys(data).map(function(k){return encodeURIComponent(k)+'='+encodeURIComponent(data[k]||'');}).join('&');
-new Image().src=SHEET_URL+'?'+p;
-if(typeof fbq==='function')fbq('track','Lead');
-}catch(e){}
+// keepalive lets the request finish after we leave, so a slow reply only holds the visitor for 3s
+return Promise.race([
+fetch(SHEET_URL+'?'+p,{mode:'no-cors',keepalive:true}),
+new Promise(function(done){setTimeout(done,3000);})
+]);
+}
+function cleanPhone(value,india){
+var digits=value.replace(/\D/g,'');
+return india?digits.replace(/^0+/,'').replace(/^91(?=\d{10}$)/,''):digits;
+}
+function phoneError(digits,india){
+if(india)return /^(?!(\d)\1{9})[6-9]\d{9}$/.test(digits)?'':'Please enter a valid 10-digit mobile number';
+return /^(?!0+$)\d{6,15}$/.test(digits)?'':'Please enter a valid phone number';
+}
+function setRules(form){
+var name=form.elements.name,email=form.elements.email,phone=form.elements.mobile,country=form.elements.country;
+form.noValidate=false;
+name.pattern='.*\\p{L}.*';name.title='Please enter your name';
+email.pattern='[^@\\s]+@[^@\\s]+\\.[^@\\s]+';email.title='Please enter a full email address, like name@example.com';
+phone.maxLength=18;
+function phoneRule(){
+var india=country.value==='India'||!country.value;
+var digits=cleanPhone(phone.value,india);
+if(phone.value!==digits)phone.value=digits;
+phone.setCustomValidity(phoneError(digits,india));
+}
+country.addEventListener('change',phoneRule);phone.addEventListener('input',phoneRule);phoneRule();
 }
 
 var modal=document.getElementById('enqModal');
@@ -600,16 +622,18 @@ log.appendChild(card);scrollLog();
 function addPhoneForm(ctaText){
 var wrap=el('div','hbc-phone');
 wrap.style.cssText='align-self:stretch;padding:4px 0';
-wrap.innerHTML='<div style="display:flex;gap:6px;align-items:center"><select style="width:70px;padding:8px 4px;border:1px solid #ddd;border-radius:10px;font-size:13px;background:#fff"><option value=91>+91</option><option value=971>+971</option><option value=1>+1</option><option value=44>+44</option><option value=65>+65</option></select><input type=tel placeholder="Mobile number" maxlength=10 style="flex:1;padding:8px 12px;border:1px solid #ddd;border-radius:10px;font-size:14px"></div><button style="margin-top:8px;width:100%;padding:10px;background:'+acc+';color:#fff;border:0;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer">'+ctaText+'</button>';
+wrap.innerHTML='<div style="display:flex;gap:6px;align-items:center"><select style="width:70px;padding:8px 4px;border:1px solid #ddd;border-radius:10px;font-size:13px;background:#fff"><option value=91>+91</option><option value=971>+971</option><option value=1>+1</option><option value=44>+44</option><option value=65>+65</option></select><input type=tel placeholder="Mobile number" maxlength=18 style="flex:1;padding:8px 12px;border:1px solid #ddd;border-radius:10px;font-size:14px"></div><button style="margin-top:8px;width:100%;padding:10px;background:'+acc+';color:#fff;border:0;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer">'+ctaText+'</button>';
 var inp=wrap.querySelector('input');
 var btn=wrap.querySelector('button');
 btn.onclick=function(){
-var num=inp.value.trim();
-if(!num||num.length<10){inp.style.borderColor='#b4321a';inp.placeholder='Enter 10-digit number';return;}
-btn.disabled=true;btn.textContent='Submitting...';
 var cc=wrap.querySelector('select');
-sendToSheet({source:'Pristine The Lords - Chatbot',Mobile:num,Country:cc?'+'+cc.value:'',ChatbotChoice:choice||''});
-userMsg('+91 '+num);
+var india=cc.value==='91';
+var num=cleanPhone(inp.value,india);
+inp.setCustomValidity(phoneError(num,india));
+if(!inp.reportValidity()){inp.style.borderColor='#b4321a';return;}
+btn.disabled=true;btn.textContent='Submitting...';
+sendToSheet({source:'Pristine The Lords - Chatbot',Mobile:num,Country:'+'+cc.value,ChatbotChoice:choice||''}).catch(function(){});
+userMsg('+'+cc.value+' '+num);
 setTimeout(function(){afterSubmit();},600);
 };
 log.appendChild(wrap);scrollLog();
@@ -625,7 +649,7 @@ var btn=wrap.querySelector('button:not(.hbc-skip)');
 var skip=wrap.querySelector('.hbc-skip');
 btn.onclick=function(){
 var name=inp.value.trim();
-if(name){userName=name;userMsg(name);sendToSheet({source:'Pristine The Lords - Chatbot Name',Name:name,ChatbotChoice:choice||''});}
+if(name){userName=name;userMsg(name);sendToSheet({source:'Pristine The Lords - Chatbot Name',Name:name,ChatbotChoice:choice||''}).catch(function(){});}
 wrap.remove();
 showDone();
 };
@@ -860,20 +884,19 @@ if(dbImg) dbImg.style.pointerEvents='auto';
 
 // Form submit handler
 document.querySelectorAll('.hb-lead-form').forEach(function(f){
+setRules(f);
 f.addEventListener('submit',function(e){
 e.preventDefault();
-var err=f.querySelector('.hb-form-error');
 var name=f.querySelector('input[name=name]');
 var mobile=f.querySelector('input[name=mobile]');
-if(name&&!name.value.trim()){if(err){err.textContent='Please enter your name';err.style.display='block';}return;}
-if(mobile&&!mobile.value.trim()){if(err){err.textContent='Please enter your mobile number';err.style.display='block';}return;}
 var sel=f.querySelector('select[name=country]');
 var emailEl=f.querySelector('input[name=email]');
 var wp=f.querySelector('input[name=whatsapp_optin]');
 var sub=f.querySelector('.submitBtn');
-sendToSheet({source:f.id==='form-side-desktop'?'Pristine The Lords - Sidebar Form':'Pristine The Lords - Modal Popup',Name:name?name.value.trim():'',Email:emailEl?emailEl.value.trim():'',Country:sel?sel.value:'India',Mobile:mobile?mobile.value.trim():'',WhatsAppOptin:wp&&wp.checked?'Yes':'No',EnquiryType:f.getAttribute('data-enquiry')||'',CTA:f.getAttribute('data-cta')||''});
-if(sub){sub.textContent='Submitted!';sub.disabled=true;sub.style.background='#28a745';}
-setTimeout(function(){window.location.href='/thank-you';},600);
+if(sub){sub.textContent='Submitting...';sub.disabled=true;}
+sendToSheet({source:f.id==='form-side-desktop'?'Pristine The Lords - Sidebar Form':'Pristine The Lords - Modal Popup',Name:name?name.value.trim():'',Email:emailEl?emailEl.value.trim():'',Country:sel?sel.value:'India',Mobile:mobile?mobile.value.trim():'',WhatsAppOptin:wp&&wp.checked?'Yes':'No',EnquiryType:f.getAttribute('data-enquiry')||'',CTA:f.getAttribute('data-cta')||''}).then(function(){window.location.href='/thank-you';},function(){
+if(sub){sub.disabled=false;sub.textContent='Not sent. Tap to try again';}
+});
 });
 });
 })();
