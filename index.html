@@ -894,7 +894,7 @@ var emailEl=f.querySelector('input[name=email]');
 var wp=f.querySelector('input[name=whatsapp_optin]');
 var sub=f.querySelector('.submitBtn');
 if(sub){sub.textContent='Submitting...';sub.disabled=true;}
-sendToSheet({source:f.id==='form-side-desktop'?'Pristine The Lords - Sidebar Form':'Pristine The Lords - Modal Popup',Name:name?name.value.trim():'',Email:emailEl?emailEl.value.trim():'',Country:sel?sel.value:'India',Mobile:mobile?mobile.value.trim():'',WhatsAppOptin:wp&&wp.checked?'Yes':'No',EnquiryType:f.getAttribute('data-enquiry')||'',CTA:f.getAttribute('data-cta')||''}).then(function(){window.location.href='/thank-you';},function(){
+sendToSheet({source:f.id==='form-side-desktop'?'Pristine The Lords - Sidebar Form':'Pristine The Lords - Modal Popup',Name:name?name.value.trim():'',Email:emailEl?emailEl.value.trim():'',Country:sel?sel.value:'India',Mobile:mobile?mobile.value.trim():'',WhatsAppOptIn:wp&&wp.checked?'Yes':'No',EnquiryType:f.getAttribute('data-enquiry')||'',CTA:f.getAttribute('data-cta')||''}).then(function(){window.location.href='/thank-you';},function(){
 if(sub){sub.disabled=false;sub.textContent='Not sent. Tap to try again';}
 });
 });
